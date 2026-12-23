@@ -1,0 +1,3658 @@
+[
+  {
+    "id": "stage:class-10",
+    "label": "Class 10",
+    "node_type": "milestone",
+    "description": "Student starting point. The available routes depend on the student's subjects and local admission rules.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {},
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "decision:choose-stream",
+    "label": "Choose a stream / subject combination",
+    "node_type": "decision",
+    "description": "Student selects the subject combination they study or plan to study.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {},
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "stream:pcmc",
+    "label": "PCMC",
+    "node_type": "stream",
+    "description": "Science stream with Physics, Chemistry, Mathematics and Computer Science.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "stream_code": "PCMC"
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "stage:class-11-12-pcmc",
+    "label": "Class 11–12 (PCMC)",
+    "node_type": "milestone",
+    "description": "Senior-secondary stage with the selected subject combination.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "stream_code": "PCMC"
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "stream:pcmb",
+    "label": "PCMB",
+    "node_type": "stream",
+    "description": "Science stream with Physics, Chemistry, Mathematics and Biology.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "stream_code": "PCMB"
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "stage:class-11-12-pcmb",
+    "label": "Class 11–12 (PCMB)",
+    "node_type": "milestone",
+    "description": "Senior-secondary stage with the selected subject combination.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "stream_code": "PCMB"
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "stream:pcb",
+    "label": "PCB",
+    "node_type": "stream",
+    "description": "Science stream with Physics, Chemistry and Biology.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "stream_code": "PCB"
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "stage:class-11-12-pcb",
+    "label": "Class 11–12 (PCB)",
+    "node_type": "milestone",
+    "description": "Senior-secondary stage with the selected subject combination.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "stream_code": "PCB"
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "stream:pcm",
+    "label": "PCM",
+    "node_type": "stream",
+    "description": "Science stream with Physics, Chemistry and Mathematics.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "stream_code": "PCM"
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "stage:class-11-12-pcm",
+    "label": "Class 11–12 (PCM)",
+    "node_type": "milestone",
+    "description": "Senior-secondary stage with the selected subject combination.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "stream_code": "PCM"
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "stream:other",
+    "label": "Other stream (e.g. Arts / Commerce)",
+    "node_type": "stream",
+    "description": "Other subject combinations. Broad eligibility is determined by the course rule, not this label.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "stream_code": "OTHER"
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "stage:class-11-12-other",
+    "label": "Class 11–12 (Other stream (e.g. Arts / Commerce))",
+    "node_type": "milestone",
+    "description": "Senior-secondary stage with the selected subject combination.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "stream_code": "OTHER"
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "stage:undergraduate-degree",
+    "label": "Bachelor’s degree completed / in progress",
+    "node_type": "milestone",
+    "description": "Entry stage for postgraduate or professional routes that explicitly require a bachelor’s degree.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {},
+    "source_path_id": null,
+    "verification_status": "source_supported",
+    "is_published": false
+  },
+  {
+    "id": "course:engineering-btech",
+    "label": "Engineering (B.Tech/B.E.)",
+    "node_type": "course",
+    "description": "12th with PCM (PCMC/PCMB), typically 45-75% depending on institute",
+    "study_path_id": "engineering-btech",
+    "category": "Engineering",
+    "metadata": {
+      "degree_text": "B.Tech/B.E., 4 years",
+      "duration": "4 years",
+      "source_stream": "PCMC/PCMB",
+      "stream_tags": [
+        "PCMC",
+        "PCMB"
+      ],
+      "interest_tags": [
+        "building systems",
+        "math-heavy",
+        "problem solving"
+      ],
+      "source_path_ids": [
+        "engineering-btech"
+      ]
+    },
+    "source_path_id": "engineering-btech",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:pure-sciences-bsc",
+    "label": "Pure Sciences (Physics/Chem/Math/Stat B.Sc)",
+    "node_type": "course",
+    "description": "12th with PCM",
+    "study_path_id": "pure-sciences-bsc",
+    "category": "Core Sciences",
+    "metadata": {
+      "degree_text": "B.Sc / B.Sc (Hons), 3-4 years",
+      "duration": "3-4 years",
+      "source_stream": "PCMC/PCMB",
+      "stream_tags": [
+        "PCMC",
+        "PCMB"
+      ],
+      "interest_tags": [
+        "theory",
+        "proofs",
+        "lab fundamentals"
+      ],
+      "source_path_ids": [
+        "pure-sciences-bsc"
+      ]
+    },
+    "source_path_id": "pure-sciences-bsc",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:data-science-statistics-bstat",
+    "label": "Data Science & Statistics (B.Stat/B.Math/B.Sc)",
+    "node_type": "course",
+    "description": "12th with Mathematics",
+    "study_path_id": "data-science-statistics-bstat",
+    "category": "Quantitative",
+    "metadata": {
+      "degree_text": "B.Stat / B.Math / B.Sc, 3-4 years",
+      "duration": "3-4 years",
+      "source_stream": "PCMC/PCMB",
+      "stream_tags": [
+        "PCMC",
+        "PCMB"
+      ],
+      "interest_tags": [
+        "probability",
+        "math rigor",
+        "forecasting"
+      ],
+      "source_path_ids": [
+        "data-science-statistics-bstat"
+      ]
+    },
+    "source_path_id": "data-science-statistics-bstat",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:architecture-barch",
+    "label": "Architecture (B.Arch)",
+    "node_type": "course",
+    "description": "12th with PCM, 50% aggregate",
+    "study_path_id": "architecture-barch",
+    "category": "Built Environment",
+    "metadata": {
+      "degree_text": "B.Arch, 5 years",
+      "duration": "5 years",
+      "source_stream": "PCMC/PCMB",
+      "stream_tags": [
+        "PCMC",
+        "PCMB"
+      ],
+      "interest_tags": [
+        "spatial design",
+        "buildings",
+        "drafting"
+      ],
+      "source_path_ids": [
+        "architecture-barch"
+      ]
+    },
+    "source_path_id": "architecture-barch",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:defence-nda",
+    "label": "Defence Officer Entry (NDA)",
+    "node_type": "course",
+    "description": "12th with PCM (Air Force/Navy), any/PCM (Army)",
+    "study_path_id": "defence-nda",
+    "category": "Defence",
+    "metadata": {
+      "degree_text": "B.Sc / B.Tech + Military Training",
+      "duration": null,
+      "source_stream": "PCMC/PCMB",
+      "stream_tags": [
+        "PCMC",
+        "PCMB"
+      ],
+      "interest_tags": [
+        "discipline",
+        "service",
+        "leadership"
+      ],
+      "source_path_ids": [
+        "defence-nda"
+      ]
+    },
+    "source_path_id": "defence-nda",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:aviation-pilot-training",
+    "label": "Aviation & Commercial Pilot Training (CPL)",
+    "node_type": "course",
+    "description": "12th with Physics & Maths + Class 1 medical",
+    "study_path_id": "aviation-pilot-training",
+    "category": "Aviation",
+    "metadata": {
+      "degree_text": "CPL / B.Sc Aviation",
+      "duration": null,
+      "source_stream": "PCMC/PCMB",
+      "stream_tags": [
+        "PCMC",
+        "PCMB"
+      ],
+      "interest_tags": [
+        "flight",
+        "systems",
+        "high responsibility"
+      ],
+      "source_path_ids": [
+        "aviation-pilot-training"
+      ]
+    },
+    "source_path_id": "aviation-pilot-training",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:merchant-navy-marine",
+    "label": "Merchant Navy & Marine Engineering",
+    "node_type": "course",
+    "description": "12th with PCM + medical fitness",
+    "study_path_id": "merchant-navy-marine",
+    "category": "Maritime",
+    "metadata": {
+      "degree_text": "B.Tech Marine Engg / B.Sc Nautical Sci, 3-4 years",
+      "duration": "3-4 years",
+      "source_stream": "PCMC/PCMB",
+      "stream_tags": [
+        "PCMC",
+        "PCMB"
+      ],
+      "interest_tags": [
+        "ships",
+        "travel",
+        "marine systems"
+      ],
+      "source_path_ids": [
+        "merchant-navy-marine"
+      ]
+    },
+    "source_path_id": "merchant-navy-marine",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:actuarial-science",
+    "label": "Actuarial Science",
+    "node_type": "course",
+    "description": "12th with strong Maths",
+    "study_path_id": "actuarial-science",
+    "category": "Quantitative Finance",
+    "metadata": {
+      "degree_text": "Professional exams + UG degree",
+      "duration": null,
+      "source_stream": "PCMC/PCMB",
+      "stream_tags": [
+        "PCMC",
+        "PCMB"
+      ],
+      "interest_tags": [
+        "risk math",
+        "insurance",
+        "statistics"
+      ],
+      "source_path_ids": [
+        "actuarial-science"
+      ]
+    },
+    "source_path_id": "actuarial-science",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:polytechnic-diploma",
+    "label": "Polytechnic Diploma Route",
+    "node_type": "course",
+    "description": "10th/12th science",
+    "study_path_id": "polytechnic-diploma",
+    "category": "Vocational/Technical",
+    "metadata": {
+      "degree_text": "Diploma in Engineering, 2-3 years",
+      "duration": "2-3 years",
+      "source_stream": "PCMC/PCMB",
+      "stream_tags": [
+        "PCMC",
+        "PCMB"
+      ],
+      "interest_tags": [
+        "hands-on",
+        "early entry",
+        "shop floor"
+      ],
+      "source_path_ids": [
+        "polytechnic-diploma"
+      ]
+    },
+    "source_path_id": "polytechnic-diploma",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:iti-bvoc-route",
+    "label": "ITI & B.Voc Applied Tracks",
+    "node_type": "course",
+    "description": "10th/12th",
+    "study_path_id": "iti-bvoc-route",
+    "category": "Vocational/Technical",
+    "metadata": {
+      "degree_text": "ITI / B.Voc, 1-3 years",
+      "duration": "1-3 years",
+      "source_stream": "PCMC/PCMB",
+      "stream_tags": [
+        "PCMC",
+        "PCMB"
+      ],
+      "interest_tags": [
+        "trades",
+        "applied skills",
+        "fast ROI"
+      ],
+      "source_path_ids": [
+        "iti-bvoc-route"
+      ]
+    },
+    "source_path_id": "iti-bvoc-route",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:medicine-mbbs",
+    "label": "Medicine (MBBS)",
+    "node_type": "course",
+    "description": "12th with PCB (PCMB eligible), 50% gen / 40% reserved",
+    "study_path_id": "medicine-mbbs",
+    "category": "Medical",
+    "metadata": {
+      "degree_text": "MBBS, 5.5 years incl. internship",
+      "duration": "5.5 years",
+      "source_stream": "PCMB",
+      "stream_tags": [
+        "PCMB"
+      ],
+      "interest_tags": [
+        "clinical care",
+        "human biology",
+        "long horizon"
+      ],
+      "source_path_ids": [
+        "medicine-mbbs"
+      ]
+    },
+    "source_path_id": "medicine-mbbs",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:dentistry-bds",
+    "label": "Dentistry (BDS)",
+    "node_type": "course",
+    "description": "12th with PCB/PCMB",
+    "study_path_id": "dentistry-bds",
+    "category": "Medical",
+    "metadata": {
+      "degree_text": "BDS, 5 years incl. internship",
+      "duration": "5 years",
+      "source_stream": "PCMB",
+      "stream_tags": [
+        "PCMB"
+      ],
+      "interest_tags": [
+        "precision craft",
+        "oral health",
+        "clinical"
+      ],
+      "source_path_ids": [
+        "dentistry-bds"
+      ]
+    },
+    "source_path_id": "dentistry-bds",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:ayush-bams-bhms-bums",
+    "label": "AYUSH (BAMS / BHMS / BUMS / BSMS)",
+    "node_type": "course",
+    "description": "12th with PCB/PCMB",
+    "study_path_id": "ayush-bams-bhms-bums",
+    "category": "Medical",
+    "metadata": {
+      "degree_text": "BAMS/BHMS/BUMS/BSMS, 5.5 years",
+      "duration": "5.5 years",
+      "source_stream": "PCMB",
+      "stream_tags": [
+        "PCMB"
+      ],
+      "interest_tags": [
+        "traditional medicine",
+        "holistic care",
+        "practice"
+      ],
+      "source_path_ids": [
+        "ayush-bams-bhms-bums"
+      ]
+    },
+    "source_path_id": "ayush-bams-bhms-bums",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:nursing-bsc",
+    "label": "Nursing (B.Sc Nursing)",
+    "node_type": "course",
+    "description": "12th with PCB/PCMB",
+    "study_path_id": "nursing-bsc",
+    "category": "Healthcare",
+    "metadata": {
+      "degree_text": "B.Sc Nursing, 4 years",
+      "duration": "4 years",
+      "source_stream": "PCMB",
+      "stream_tags": [
+        "PCMB"
+      ],
+      "interest_tags": [
+        "patient care",
+        "hospitals",
+        "high demand"
+      ],
+      "source_path_ids": [
+        "nursing-bsc"
+      ]
+    },
+    "source_path_id": "nursing-bsc",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:pharmacy-bpharm",
+    "label": "Pharmacy (B.Pharm)",
+    "node_type": "course",
+    "description": "12th with PCM/PCB/PCMB",
+    "study_path_id": "pharmacy-bpharm",
+    "category": "Healthcare",
+    "metadata": {
+      "degree_text": "B.Pharm, 4 years",
+      "duration": "4 years",
+      "source_stream": "PCMB",
+      "stream_tags": [
+        "PCMB"
+      ],
+      "interest_tags": [
+        "medicines",
+        "formulation",
+        "regulation"
+      ],
+      "source_path_ids": [
+        "pharmacy-bpharm"
+      ]
+    },
+    "source_path_id": "pharmacy-bpharm",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:allied-health-sciences",
+    "label": "Allied Health Sciences (BPT / BMLT / Imaging)",
+    "node_type": "course",
+    "description": "12th with PCB/PCMB",
+    "study_path_id": "allied-health-sciences",
+    "category": "Healthcare",
+    "metadata": {
+      "degree_text": "BPT / B.Sc Allied Health, 3-4.5 years",
+      "duration": "4.5 years",
+      "source_stream": "PCMB",
+      "stream_tags": [
+        "PCMB"
+      ],
+      "interest_tags": [
+        "diagnostics",
+        "rehab",
+        "clinical support"
+      ],
+      "source_path_ids": [
+        "allied-health-sciences"
+      ]
+    },
+    "source_path_id": "allied-health-sciences",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:veterinary-science-bvsc",
+    "label": "Veterinary Science (B.V.Sc & AH)",
+    "node_type": "course",
+    "description": "12th with PCB/PCMB",
+    "study_path_id": "veterinary-science-bvsc",
+    "category": "Life Sciences",
+    "metadata": {
+      "degree_text": "B.V.Sc & AH, 5.5 years",
+      "duration": "5.5 years",
+      "source_stream": "PCMB",
+      "stream_tags": [
+        "PCMB"
+      ],
+      "interest_tags": [
+        "animals",
+        "clinical medicine",
+        "field work"
+      ],
+      "source_path_ids": [
+        "veterinary-science-bvsc"
+      ]
+    },
+    "source_path_id": "veterinary-science-bvsc",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:agriculture-bsc",
+    "label": "Agriculture (B.Sc Agriculture)",
+    "node_type": "course",
+    "description": "12th with PCB/PCMB/PCM",
+    "study_path_id": "agriculture-bsc",
+    "category": "Life Sciences",
+    "metadata": {
+      "degree_text": "B.Sc (Hons) Agriculture, 4 years",
+      "duration": "4 years",
+      "source_stream": "PCMB",
+      "stream_tags": [
+        "PCMB"
+      ],
+      "interest_tags": [
+        "crops",
+        "soil/climate",
+        "agribusiness"
+      ],
+      "source_path_ids": [
+        "agriculture-bsc"
+      ]
+    },
+    "source_path_id": "agriculture-bsc",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:biotech-life-sciences-umbrella",
+    "label": "B.Sc Life Sciences & Specializations (Umbrella)",
+    "node_type": "course",
+    "description": "12th with PCB/PCMB",
+    "study_path_id": "biotech-life-sciences-umbrella",
+    "category": "Life Sciences",
+    "metadata": {
+      "degree_text": "B.Sc / B.Sc (Hons), 3-4 years",
+      "duration": "3-4 years",
+      "source_stream": "PCMB",
+      "stream_tags": [
+        "PCMB"
+      ],
+      "interest_tags": [
+        "microbiology",
+        "genetics",
+        "wet lab"
+      ],
+      "source_path_ids": [
+        "biotech-life-sciences-umbrella"
+      ]
+    },
+    "source_path_id": "biotech-life-sciences-umbrella",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:forensic-science-bsc",
+    "label": "Forensic Science (B.Sc)",
+    "node_type": "course",
+    "description": "12th with PCM/PCB/PCMB",
+    "study_path_id": "forensic-science-bsc",
+    "category": "Applied Sciences",
+    "metadata": {
+      "degree_text": "B.Sc Forensic Science, 3-4 years",
+      "duration": "3-4 years",
+      "source_stream": "PCMC/PCMB",
+      "stream_tags": [
+        "PCMC",
+        "PCMB"
+      ],
+      "interest_tags": [
+        "investigation",
+        "lab analysis",
+        "evidence"
+      ],
+      "source_path_ids": [
+        "forensic-science-bsc"
+      ]
+    },
+    "source_path_id": "forensic-science-bsc",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:psychology-bsc-ba",
+    "label": "Psychology (B.Sc / B.A)",
+    "node_type": "course",
+    "description": "12th any stream (PCMB/PCMC eligible)",
+    "study_path_id": "psychology-bsc-ba",
+    "category": "Behavioral Sciences",
+    "metadata": {
+      "degree_text": "B.Sc/B.A Psychology, 3-4 years",
+      "duration": "3-4 years",
+      "source_stream": "PCMC/PCMB",
+      "stream_tags": [
+        "PCMC",
+        "PCMB"
+      ],
+      "interest_tags": [
+        "human mind",
+        "counseling",
+        "research"
+      ],
+      "source_path_ids": [
+        "psychology-bsc-ba"
+      ]
+    },
+    "source_path_id": "psychology-bsc-ba",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:integrated-law-llb",
+    "label": "Integrated Law (BA/BBA/B.Sc LLB)",
+    "node_type": "course",
+    "description": "12th any stream (45% typ.)",
+    "study_path_id": "integrated-law-llb",
+    "category": "Law",
+    "metadata": {
+      "degree_text": "Integrated LLB, 5 years",
+      "duration": "5 years",
+      "source_stream": "PCMC/PCMB",
+      "stream_tags": [
+        "PCMC",
+        "PCMB"
+      ],
+      "interest_tags": [
+        "policy",
+        "patent/IP law",
+        "argumentation"
+      ],
+      "source_path_ids": [
+        "integrated-law-llb"
+      ]
+    },
+    "source_path_id": "integrated-law-llb",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:design-bdes",
+    "label": "Design (B.Des — Product, UX, Interaction)",
+    "node_type": "course",
+    "description": "12th any stream",
+    "study_path_id": "design-bdes",
+    "category": "Design",
+    "metadata": {
+      "degree_text": "B.Des, 4 years",
+      "duration": "4 years",
+      "source_stream": "PCMC/PCMB",
+      "stream_tags": [
+        "PCMC",
+        "PCMB"
+      ],
+      "interest_tags": [
+        "visual thinking",
+        "UX",
+        "prototyping"
+      ],
+      "source_path_ids": [
+        "design-bdes"
+      ]
+    },
+    "source_path_id": "design-bdes",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "course:fashion-technology-bftech",
+    "label": "Fashion Technology (B.FTech / Apparel Prod)",
+    "node_type": "course",
+    "description": "12th any stream (PCM/CS helps in tech tracks)",
+    "study_path_id": "fashion-technology-bftech",
+    "category": "Design & Tech",
+    "metadata": {
+      "degree_text": "B.FTech, 4 years",
+      "duration": "4 years",
+      "source_stream": "PCMC/PCMB",
+      "stream_tags": [
+        "PCMC",
+        "PCMB"
+      ],
+      "interest_tags": [
+        "textile ops",
+        "supply chain",
+        "fashion tech"
+      ],
+      "source_path_ids": [
+        "fashion-technology-bftech"
+      ]
+    },
+    "source_path_id": "fashion-technology-bftech",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:engineering-btech:b-tech-b-e",
+    "label": "B.Tech/B.E.",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Engineering",
+    "metadata": {
+      "source_path_ids": [
+        "engineering-btech"
+      ],
+      "original_degree_texts": [
+        "B.Tech/B.E., 4 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "engineering-btech",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:pure-sciences-bsc:b-sc-b-sc-hons",
+    "label": "B.Sc / B.Sc (Hons)",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Core Sciences",
+    "metadata": {
+      "source_path_ids": [
+        "pure-sciences-bsc"
+      ],
+      "original_degree_texts": [
+        "B.Sc / B.Sc (Hons), 3-4 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "pure-sciences-bsc",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:data-science-statistics-bstat:b-stat-b-math-b-sc",
+    "label": "B.Stat / B.Math / B.Sc",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Quantitative",
+    "metadata": {
+      "source_path_ids": [
+        "data-science-statistics-bstat"
+      ],
+      "original_degree_texts": [
+        "B.Stat / B.Math / B.Sc, 3-4 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "data-science-statistics-bstat",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:architecture-barch:b-arch",
+    "label": "B.Arch",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Built Environment",
+    "metadata": {
+      "source_path_ids": [
+        "architecture-barch"
+      ],
+      "original_degree_texts": [
+        "B.Arch, 5 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "architecture-barch",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:defence-nda:b-sc-b-tech-plus-military-training",
+    "label": "B.Sc / B.Tech + Military Training",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Defence",
+    "metadata": {
+      "source_path_ids": [
+        "defence-nda"
+      ],
+      "original_degree_texts": [
+        "B.Sc / B.Tech + Military Training"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "defence-nda",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:aviation-pilot-training:cpl-b-sc-aviation",
+    "label": "CPL / B.Sc Aviation",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Aviation",
+    "metadata": {
+      "source_path_ids": [
+        "aviation-pilot-training"
+      ],
+      "original_degree_texts": [
+        "CPL / B.Sc Aviation"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "aviation-pilot-training",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:merchant-navy-marine:b-tech-marine-engg-b-sc-nautical-sci",
+    "label": "B.Tech Marine Engg / B.Sc Nautical Sci",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Maritime",
+    "metadata": {
+      "source_path_ids": [
+        "merchant-navy-marine"
+      ],
+      "original_degree_texts": [
+        "B.Tech Marine Engg / B.Sc Nautical Sci, 3-4 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "merchant-navy-marine",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:actuarial-science:professional-exams-plus-ug-degree",
+    "label": "Professional exams + UG degree",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Quantitative Finance",
+    "metadata": {
+      "source_path_ids": [
+        "actuarial-science"
+      ],
+      "original_degree_texts": [
+        "Professional exams + UG degree"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "actuarial-science",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:polytechnic-diploma:diploma-in-engineering",
+    "label": "Diploma in Engineering",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Vocational/Technical",
+    "metadata": {
+      "source_path_ids": [
+        "polytechnic-diploma"
+      ],
+      "original_degree_texts": [
+        "Diploma in Engineering, 2-3 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "polytechnic-diploma",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:iti-bvoc-route:iti-b-voc",
+    "label": "ITI / B.Voc",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Vocational/Technical",
+    "metadata": {
+      "source_path_ids": [
+        "iti-bvoc-route"
+      ],
+      "original_degree_texts": [
+        "ITI / B.Voc, 1-3 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "iti-bvoc-route",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:medicine-mbbs:mbbs",
+    "label": "MBBS",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Medical",
+    "metadata": {
+      "source_path_ids": [
+        "medicine-mbbs"
+      ],
+      "original_degree_texts": [
+        "MBBS, 5.5 years incl. internship"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "medicine-mbbs",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:dentistry-bds:bds",
+    "label": "BDS",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Medical",
+    "metadata": {
+      "source_path_ids": [
+        "dentistry-bds"
+      ],
+      "original_degree_texts": [
+        "BDS, 5 years incl. internship"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "dentistry-bds",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:ayush-bams-bhms-bums:bams-bhms-bums-bsms",
+    "label": "BAMS/BHMS/BUMS/BSMS",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Medical",
+    "metadata": {
+      "source_path_ids": [
+        "ayush-bams-bhms-bums"
+      ],
+      "original_degree_texts": [
+        "BAMS/BHMS/BUMS/BSMS, 5.5 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "ayush-bams-bhms-bums",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:nursing-bsc:b-sc-nursing",
+    "label": "B.Sc Nursing",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Healthcare",
+    "metadata": {
+      "source_path_ids": [
+        "nursing-bsc"
+      ],
+      "original_degree_texts": [
+        "B.Sc Nursing, 4 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "nursing-bsc",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:pharmacy-bpharm:b-pharm",
+    "label": "B.Pharm",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Healthcare",
+    "metadata": {
+      "source_path_ids": [
+        "pharmacy-bpharm"
+      ],
+      "original_degree_texts": [
+        "B.Pharm, 4 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "pharmacy-bpharm",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:allied-health-sciences:bpt-b-sc-allied-health-3-4-5-years",
+    "label": "BPT / B.Sc Allied Health, 3-4.5 years",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Healthcare",
+    "metadata": {
+      "source_path_ids": [
+        "allied-health-sciences"
+      ],
+      "original_degree_texts": [
+        "BPT / B.Sc Allied Health, 3-4.5 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "allied-health-sciences",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:veterinary-science-bvsc:b-v-sc-and-ah",
+    "label": "B.V.Sc & AH",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Life Sciences",
+    "metadata": {
+      "source_path_ids": [
+        "veterinary-science-bvsc"
+      ],
+      "original_degree_texts": [
+        "B.V.Sc & AH, 5.5 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "veterinary-science-bvsc",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:agriculture-bsc:b-sc-hons-agriculture",
+    "label": "B.Sc (Hons) Agriculture",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Life Sciences",
+    "metadata": {
+      "source_path_ids": [
+        "agriculture-bsc"
+      ],
+      "original_degree_texts": [
+        "B.Sc (Hons) Agriculture, 4 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "agriculture-bsc",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:biotech-life-sciences-umbrella:b-sc-b-sc-hons",
+    "label": "B.Sc / B.Sc (Hons)",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Life Sciences",
+    "metadata": {
+      "source_path_ids": [
+        "biotech-life-sciences-umbrella"
+      ],
+      "original_degree_texts": [
+        "B.Sc / B.Sc (Hons), 3-4 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "biotech-life-sciences-umbrella",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:forensic-science-bsc:b-sc-forensic-science",
+    "label": "B.Sc Forensic Science",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Applied Sciences",
+    "metadata": {
+      "source_path_ids": [
+        "forensic-science-bsc"
+      ],
+      "original_degree_texts": [
+        "B.Sc Forensic Science, 3-4 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "forensic-science-bsc",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:psychology-bsc-ba:b-sc-b-a-psychology",
+    "label": "B.Sc/B.A Psychology",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Behavioral Sciences",
+    "metadata": {
+      "source_path_ids": [
+        "psychology-bsc-ba"
+      ],
+      "original_degree_texts": [
+        "B.Sc/B.A Psychology, 3-4 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "psychology-bsc-ba",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:integrated-law-llb:integrated-llb",
+    "label": "Integrated LLB",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Law",
+    "metadata": {
+      "source_path_ids": [
+        "integrated-law-llb"
+      ],
+      "original_degree_texts": [
+        "Integrated LLB, 5 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "integrated-law-llb",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:design-bdes:b-des",
+    "label": "B.Des",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Design",
+    "metadata": {
+      "source_path_ids": [
+        "design-bdes"
+      ],
+      "original_degree_texts": [
+        "B.Des, 4 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "design-bdes",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:fashion-technology-bftech:b-ftech",
+    "label": "B.FTech",
+    "node_type": "qualification",
+    "description": "Qualification / award wording taken from this study path’s degree field.",
+    "study_path_id": null,
+    "category": "Design & Tech",
+    "metadata": {
+      "source_path_ids": [
+        "fashion-technology-bftech"
+      ],
+      "original_degree_texts": [
+        "B.FTech, 4 years"
+      ],
+      "course_specific_award": true
+    },
+    "source_path_id": "fashion-technology-bftech",
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:jee-main",
+    "label": "JEE Main",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "engineering-btech",
+        "cs-ai-data-science-btech",
+        "biomedical-engineering",
+        "biotechnology-engineering"
+      ],
+      "original_labels": [
+        "JEE Main"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:jee-advanced",
+    "label": "JEE Advanced",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "engineering-btech",
+        "cs-ai-data-science-btech",
+        "bs-ms-integrated-research"
+      ],
+      "original_labels": [
+        "JEE Advanced"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:state-cets",
+    "label": "State CETs",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "engineering-btech",
+        "cs-ai-data-science-btech",
+        "biomedical-engineering",
+        "biotechnology-engineering",
+        "food-dairy-fisheries-tech",
+        "pharmacy-bpharm",
+        "allied-health-sciences"
+      ],
+      "original_labels": [
+        "State CETs"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:bitsat",
+    "label": "BITSAT",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "engineering-btech"
+      ],
+      "original_labels": [
+        "BITSAT"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:viteee",
+    "label": "VITEEE",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "engineering-btech"
+      ],
+      "original_labels": [
+        "VITEEE"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:cuet-ug",
+    "label": "CUET-UG",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "bioinformatics-computational-bio",
+        "cognitive-neuroscience",
+        "pure-sciences-bsc",
+        "data-science-statistics-bstat",
+        "bca-specialized-computing",
+        "bsc-cs-it-ai",
+        "pharmacy-bpharm",
+        "allied-health-sciences",
+        "biotech-life-sciences-umbrella",
+        "psychology-bsc-ba",
+        "bba-bms-analytics",
+        "commerce-ca-cs-cma",
+        "hospital-healthcare-mgmt",
+        "mass-comm-journalism",
+        "economics-bse-ba",
+        "environmental-climate-studies",
+        "public-health-epidemiology",
+        "nutrition-dietetics-bsc"
+      ],
+      "original_labels": [
+        "CUET-UG"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:icar-aieea",
+    "label": "ICAR AIEEA",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "food-dairy-fisheries-tech",
+        "agriculture-bsc"
+      ],
+      "original_labels": [
+        "ICAR AIEEA"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:state-merit",
+    "label": "State merit",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "pure-sciences-bsc"
+      ],
+      "original_labels": [
+        "State merit"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:university-tests",
+    "label": "University tests",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "pure-sciences-bsc",
+        "bca-specialized-computing",
+        "forensic-science-bsc",
+        "public-health-epidemiology",
+        "nutrition-dietetics-bsc"
+      ],
+      "original_labels": [
+        "University tests"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:isi-admission-test",
+    "label": "ISI Admission Test",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "data-science-statistics-bstat"
+      ],
+      "original_labels": [
+        "ISI Admission Test"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:cmi-entrance",
+    "label": "CMI Entrance",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "data-science-statistics-bstat"
+      ],
+      "original_labels": [
+        "CMI Entrance"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:nata",
+    "label": "NATA",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "architecture-barch"
+      ],
+      "original_labels": [
+        "NATA"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:jee-main-paper-2",
+    "label": "JEE Main Paper 2",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "architecture-barch"
+      ],
+      "original_labels": [
+        "JEE Main Paper 2"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:upsc-nda-and-na",
+    "label": "UPSC NDA & NA",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "defence-nda"
+      ],
+      "original_labels": [
+        "UPSC NDA & NA"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:dgca-exams",
+    "label": "DGCA exams",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "aviation-pilot-training"
+      ],
+      "original_labels": [
+        "DGCA exams"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:airline-cadet-tests",
+    "label": "Airline cadet tests",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "aviation-pilot-training"
+      ],
+      "original_labels": [
+        "Airline cadet tests"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:b-sc-aviation-tests",
+    "label": "B.Sc Aviation tests",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "aviation-pilot-training"
+      ],
+      "original_labels": [
+        "B.Sc Aviation tests"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:imu-cet",
+    "label": "IMU-CET",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "merchant-navy-marine"
+      ],
+      "original_labels": [
+        "IMU-CET"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:company-sponsorship-tests",
+    "label": "Company sponsorship tests",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "merchant-navy-marine"
+      ],
+      "original_labels": [
+        "Company sponsorship tests"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:acet-iai",
+    "label": "ACET (IAI)",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "actuarial-science"
+      ],
+      "original_labels": [
+        "ACET (IAI)"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:ifoa-papers",
+    "label": "IFoA papers",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "actuarial-science"
+      ],
+      "original_labels": [
+        "IFoA papers"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:state-polytechnic-cets",
+    "label": "State Polytechnic CETs",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "polytechnic-diploma"
+      ],
+      "original_labels": [
+        "State Polytechnic CETs"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:ncvt-state-iti",
+    "label": "NCVT/State ITI",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "iti-bvoc-route"
+      ],
+      "original_labels": [
+        "NCVT/State ITI"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:university-nsqf-entry",
+    "label": "University/NSQF entry",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "iti-bvoc-route"
+      ],
+      "original_labels": [
+        "University/NSQF entry"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:neet-ug",
+    "label": "NEET-UG",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "medicine-mbbs",
+        "dentistry-bds",
+        "ayush-bams-bhms-bums"
+      ],
+      "original_labels": [
+        "NEET-UG"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:state-ayush-counseling",
+    "label": "State AYUSH counseling",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "ayush-bams-bhms-bums"
+      ],
+      "original_labels": [
+        "State AYUSH counseling"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:neet-ug-aiims-nursing-state-exams",
+    "label": "NEET-UG / AIIMS Nursing / State exams",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "nursing-bsc"
+      ],
+      "original_labels": [
+        "NEET-UG / AIIMS Nursing / State exams"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:bitsat-pharm",
+    "label": "BITSAT Pharm",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "pharmacy-bpharm"
+      ],
+      "original_labels": [
+        "BITSAT Pharm"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:institute-tests",
+    "label": "Institute tests",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "allied-health-sciences",
+        "hospitality-culinary-bhm"
+      ],
+      "original_labels": [
+        "Institute tests"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:neet-ug-vci-state-vet-exams",
+    "label": "NEET-UG / VCI / State vet exams",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "veterinary-science-bvsc"
+      ],
+      "original_labels": [
+        "NEET-UG / VCI / State vet exams"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:state-agri-cets",
+    "label": "State Agri CETs",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "agriculture-bsc"
+      ],
+      "original_labels": [
+        "State Agri CETs"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:merit-university-tests",
+    "label": "Merit/University tests",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "biotech-life-sciences-umbrella"
+      ],
+      "original_labels": [
+        "Merit/University tests"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:nfat-cuet-ug",
+    "label": "NFAT / CUET-UG",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "forensic-science-bsc"
+      ],
+      "original_labels": [
+        "NFAT / CUET-UG"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:christ-university-tests",
+    "label": "Christ/University tests",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "psychology-bsc-ba"
+      ],
+      "original_labels": [
+        "Christ/University tests"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:clat",
+    "label": "CLAT",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "integrated-law-llb"
+      ],
+      "original_labels": [
+        "CLAT"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:ailet",
+    "label": "AILET",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "integrated-law-llb"
+      ],
+      "original_labels": [
+        "AILET"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:slat-mht-cet-law",
+    "label": "SLAT/MHT-CET Law",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "integrated-law-llb"
+      ],
+      "original_labels": [
+        "SLAT/MHT-CET Law"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:uceed",
+    "label": "UCEED",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "design-bdes"
+      ],
+      "original_labels": [
+        "UCEED"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:nid-dat",
+    "label": "NID DAT",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "design-bdes"
+      ],
+      "original_labels": [
+        "NID DAT"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:mitid-institute-tests",
+    "label": "MITID/Institute tests",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "design-bdes"
+      ],
+      "original_labels": [
+        "MITID/Institute tests"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "exam:entry:nift-entrance-exam",
+    "label": "NIFT Entrance Exam",
+    "node_type": "exam",
+    "description": "Entrance/admission option listed in the source record; not established as mandatory for every institution.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "exam_stage": "entry",
+      "source_path_ids": [
+        "fashion-technology-bftech"
+      ],
+      "original_labels": [
+        "NIFT Entrance Exam"
+      ]
+    },
+    "source_path_id": null,
+    "verification_status": "needs_review",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:m-tech",
+    "label": "M.Tech",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "engineering-btech"
+      ],
+      "original_labels": [
+        "M.Tech"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:mba",
+    "label": "MBA",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "engineering-btech"
+      ],
+      "original_labels": [
+        "MBA"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:software-core-job",
+    "label": "Software/Core job",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "engineering-btech"
+      ],
+      "original_labels": [
+        "Software/Core job"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "unclassified:next:gate-psu",
+    "label": "Gate/PSU",
+    "node_type": "unclassified",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "engineering-btech"
+      ],
+      "original_labels": [
+        "Gate/PSU"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "unclassified",
+    "is_published": false
+  },
+  {
+    "id": "professional_route:next:entrepreneurship",
+    "label": "Entrepreneurship",
+    "node_type": "professional_route",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "engineering-btech"
+      ],
+      "original_labels": [
+        "Entrepreneurship"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:m-sc",
+    "label": "M.Sc",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "pure-sciences-bsc"
+      ],
+      "original_labels": [
+        "M.Sc"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "exam:next:jam-gate",
+    "label": "JAM/GATE",
+    "node_type": "exam",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "pure-sciences-bsc"
+      ],
+      "original_labels": [
+        "JAM/GATE"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:phd",
+    "label": "PhD",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "pure-sciences-bsc"
+      ],
+      "original_labels": [
+        "PhD"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:teaching-analytics",
+    "label": "Teaching/Analytics",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "pure-sciences-bsc"
+      ],
+      "original_labels": [
+        "Teaching/Analytics"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:m-stat",
+    "label": "M.Stat",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "data-science-statistics-bstat"
+      ],
+      "original_labels": [
+        "M.Stat"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:quant-ds-roles",
+    "label": "Quant/DS roles",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "data-science-statistics-bstat"
+      ],
+      "original_labels": [
+        "Quant/DS roles"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:actuarial-risk",
+    "label": "Actuarial/Risk",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "data-science-statistics-bstat"
+      ],
+      "original_labels": [
+        "Actuarial/Risk"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:m-arch",
+    "label": "M.Arch",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "architecture-barch"
+      ],
+      "original_labels": [
+        "M.Arch"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "specialization:next:urban-design",
+    "label": "Urban design",
+    "node_type": "specialization",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "architecture-barch"
+      ],
+      "original_labels": [
+        "Urban design"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "unclassified:next:coa-registration-studio",
+    "label": "COA registration/Studio",
+    "node_type": "unclassified",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "architecture-barch"
+      ],
+      "original_labels": [
+        "COA registration/Studio"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "unclassified",
+    "is_published": false
+  },
+  {
+    "id": "career:next:commissioned-service",
+    "label": "Commissioned service",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "defence-nda"
+      ],
+      "original_labels": [
+        "Commissioned service"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:technical-corps",
+    "label": "Technical corps",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "defence-nda"
+      ],
+      "original_labels": [
+        "Technical corps"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:command-roles",
+    "label": "Command roles",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "defence-nda"
+      ],
+      "original_labels": [
+        "Command roles"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:type-rating",
+    "label": "Type rating",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "aviation-pilot-training"
+      ],
+      "original_labels": [
+        "Type rating"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:first-officer",
+    "label": "First Officer",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "aviation-pilot-training"
+      ],
+      "original_labels": [
+        "First Officer"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:captain-ops",
+    "label": "Captain/Ops",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "aviation-pilot-training"
+      ],
+      "original_labels": [
+        "Captain/Ops"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "exam:next:coc-exams",
+    "label": "COC exams",
+    "node_type": "exam",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "merchant-navy-marine"
+      ],
+      "original_labels": [
+        "COC exams"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:marine-engineer-officer",
+    "label": "Marine engineer/Officer",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "merchant-navy-marine"
+      ],
+      "original_labels": [
+        "Marine engineer/Officer"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:port-fleet-mgmt",
+    "label": "Port/Fleet mgmt",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "merchant-navy-marine"
+      ],
+      "original_labels": [
+        "Port/Fleet mgmt"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "exam:next:fellowship-papers",
+    "label": "Fellowship papers",
+    "node_type": "exam",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "actuarial-science"
+      ],
+      "original_labels": [
+        "Fellowship papers"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:insurance-pension-risk",
+    "label": "Insurance/Pension risk",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "actuarial-science"
+      ],
+      "original_labels": [
+        "Insurance/Pension risk"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:consulting",
+    "label": "Consulting",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "actuarial-science",
+        "ipm-integrated-management"
+      ],
+      "original_labels": [
+        "Consulting"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:lateral-b-tech-2nd-year",
+    "label": "Lateral B.Tech (2nd year)",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "polytechnic-diploma"
+      ],
+      "original_labels": [
+        "Lateral B.Tech (2nd year)"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:junior-engineer-technician",
+    "label": "Junior engineer/Technician",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "polytechnic-diploma"
+      ],
+      "original_labels": [
+        "Junior engineer/Technician"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "professional_route:next:apprenticeship",
+    "label": "Apprenticeship",
+    "node_type": "professional_route",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "iti-bvoc-route"
+      ],
+      "original_labels": [
+        "Apprenticeship"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "professional_route:next:skill-entrepreneurship",
+    "label": "Skill entrepreneurship",
+    "node_type": "professional_route",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "iti-bvoc-route"
+      ],
+      "original_labels": [
+        "Skill entrepreneurship"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:supervisor-roles",
+    "label": "Supervisor roles",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "iti-bvoc-route"
+      ],
+      "original_labels": [
+        "Supervisor roles"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "exam:next:neet-pg-ini-cet",
+    "label": "NEET-PG/INI-CET",
+    "node_type": "exam",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "medicine-mbbs"
+      ],
+      "original_labels": [
+        "NEET-PG/INI-CET"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:md-ms",
+    "label": "MD/MS",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "medicine-mbbs"
+      ],
+      "original_labels": [
+        "MD/MS"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:clinical-practice",
+    "label": "Clinical practice",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "medicine-mbbs"
+      ],
+      "original_labels": [
+        "Clinical practice"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:mds",
+    "label": "MDS",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "dentistry-bds"
+      ],
+      "original_labels": [
+        "MDS"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:clinic-practice",
+    "label": "Clinic practice",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "dentistry-bds"
+      ],
+      "original_labels": [
+        "Clinic practice"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:hospital-dentistry",
+    "label": "Hospital dentistry",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "dentistry-bds"
+      ],
+      "original_labels": [
+        "Hospital dentistry"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:md-ms-ayurveda-homeo",
+    "label": "MD/MS Ayurveda/Homeo",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "ayush-bams-bhms-bums"
+      ],
+      "original_labels": [
+        "MD/MS Ayurveda/Homeo"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:practice",
+    "label": "Practice",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "ayush-bams-bhms-bums"
+      ],
+      "original_labels": [
+        "Practice"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:wellness-integrative-care",
+    "label": "Wellness/Integrative care",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "ayush-bams-bhms-bums"
+      ],
+      "original_labels": [
+        "Wellness/Integrative care"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:m-sc-nursing",
+    "label": "M.Sc Nursing",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "nursing-bsc"
+      ],
+      "original_labels": [
+        "M.Sc Nursing"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:icu-critical-care",
+    "label": "ICU/Critical care",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "nursing-bsc"
+      ],
+      "original_labels": [
+        "ICU/Critical care"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:global-nursing",
+    "label": "Global nursing",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "nursing-bsc"
+      ],
+      "original_labels": [
+        "Global nursing"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "exam:next:gpat-m-pharm",
+    "label": "GPAT/M.Pharm",
+    "node_type": "exam",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "pharmacy-bpharm"
+      ],
+      "original_labels": [
+        "GPAT/M.Pharm"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:pharma-qa-ra",
+    "label": "Pharma QA/RA",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "pharmacy-bpharm"
+      ],
+      "original_labels": [
+        "Pharma QA/RA"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:clinical-trials",
+    "label": "Clinical trials",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "pharmacy-bpharm"
+      ],
+      "original_labels": [
+        "Clinical trials"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:mpt-m-sc",
+    "label": "MPT/M.Sc",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "allied-health-sciences"
+      ],
+      "original_labels": [
+        "MPT/M.Sc"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:diagnostics",
+    "label": "Diagnostics",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "allied-health-sciences"
+      ],
+      "original_labels": [
+        "Diagnostics"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:rehab-clinics",
+    "label": "Rehab clinics",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "allied-health-sciences"
+      ],
+      "original_labels": [
+        "Rehab clinics"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:m-v-sc",
+    "label": "M.V.Sc",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "veterinary-science-bvsc"
+      ],
+      "original_labels": [
+        "M.V.Sc"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:animal-hospitals",
+    "label": "Animal hospitals",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "veterinary-science-bvsc"
+      ],
+      "original_labels": [
+        "Animal hospitals"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:livestock-dairy-govt",
+    "label": "Livestock/Dairy govt",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "veterinary-science-bvsc"
+      ],
+      "original_labels": [
+        "Livestock/Dairy govt"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:m-sc-agri",
+    "label": "M.Sc Agri",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "agriculture-bsc"
+      ],
+      "original_labels": [
+        "M.Sc Agri"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:agri-banking-nabard",
+    "label": "Agri-banking/NABARD",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "agriculture-bsc"
+      ],
+      "original_labels": [
+        "Agri-banking/NABARD"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:agri-tech",
+    "label": "Agri-tech",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "agriculture-bsc"
+      ],
+      "original_labels": [
+        "Agri-tech"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:m-sc-biotech-micro-genetics",
+    "label": "M.Sc Biotech/Micro/Genetics",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "biotech-life-sciences-umbrella"
+      ],
+      "original_labels": [
+        "M.Sc Biotech/Micro/Genetics"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "exam:next:iit-jam-bt",
+    "label": "IIT JAM BT",
+    "node_type": "exam",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "biotech-life-sciences-umbrella"
+      ],
+      "original_labels": [
+        "IIT JAM BT"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:lab-qa",
+    "label": "Lab/QA",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "biotech-life-sciences-umbrella"
+      ],
+      "original_labels": [
+        "Lab/QA"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:m-sc-forensics",
+    "label": "M.Sc Forensics",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "forensic-science-bsc"
+      ],
+      "original_labels": [
+        "M.Sc Forensics"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:fsl-cyber-forensics",
+    "label": "FSL/Cyber-forensics",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "forensic-science-bsc"
+      ],
+      "original_labels": [
+        "FSL/Cyber-forensics"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:law-enforcement-support",
+    "label": "Law enforcement support",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "forensic-science-bsc"
+      ],
+      "original_labels": [
+        "Law enforcement support"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:m-sc-clinical-org-psych",
+    "label": "M.Sc Clinical/Org Psych",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "psychology-bsc-ba"
+      ],
+      "original_labels": [
+        "M.Sc Clinical/Org Psych"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "professional_route:next:rci-licensing",
+    "label": "RCI licensing",
+    "node_type": "professional_route",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "psychology-bsc-ba"
+      ],
+      "original_labels": [
+        "RCI licensing"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:ux-hr-research",
+    "label": "UX/HR research",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "psychology-bsc-ba"
+      ],
+      "original_labels": [
+        "UX/HR research"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:litigation",
+    "label": "Litigation",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "integrated-law-llb"
+      ],
+      "original_labels": [
+        "Litigation"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:corporate-ip-tech-law",
+    "label": "Corporate/IP/Tech law",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "integrated-law-llb"
+      ],
+      "original_labels": [
+        "Corporate/IP/Tech law"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "unclassified:next:judiciary-llm",
+    "label": "Judiciary/LLM",
+    "node_type": "unclassified",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "integrated-law-llb"
+      ],
+      "original_labels": [
+        "Judiciary/LLM"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "unclassified",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:m-des",
+    "label": "M.Des",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "design-bdes"
+      ],
+      "original_labels": [
+        "M.Des"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "specialization:next:product-ux-design",
+    "label": "Product/UX design",
+    "node_type": "specialization",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "design-bdes"
+      ],
+      "original_labels": [
+        "Product/UX design"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:industrial-design",
+    "label": "Industrial design",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "design-bdes"
+      ],
+      "original_labels": [
+        "Industrial design"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "qualification:next:m-ftech",
+    "label": "M.FTech",
+    "node_type": "qualification",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "fashion-technology-bftech"
+      ],
+      "original_labels": [
+        "M.FTech"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:supply-chain-merchandising",
+    "label": "Supply chain/Merchandising",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "fashion-technology-bftech"
+      ],
+      "original_labels": [
+        "Supply chain/Merchandising"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  },
+  {
+    "id": "career:next:apparel-tech",
+    "label": "Apparel tech",
+    "node_type": "career",
+    "description": "Next-step label preserved from the original next_steps array.",
+    "study_path_id": null,
+    "category": null,
+    "metadata": {
+      "source_path_ids": [
+        "fashion-technology-bftech"
+      ],
+      "original_labels": [
+        "Apparel tech"
+      ],
+      "is_next_step_node": true
+    },
+    "source_path_id": null,
+    "verification_status": "inferred",
+    "is_published": false
+  }
+]
