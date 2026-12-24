@@ -33,17 +33,17 @@ const NEXT_STEP_META = {
   unclassified_next_step: { label: 'Next option', tone: 'slate', icon: 'compass' },
 };
 
-// Cohesive, high-contrast semantic palette (avoids noisy rainbow primaries)
+// Mineral semantic palette (aligned with src/styles/tokens.css)
 const TONE_HEX = {
-  ink: '#1e293b',
-  teal: '#0f766e',
-  slate: '#475569',
-  ochre: '#b45309',
-  cobalt: '#1d4ed8',
-  sage: '#15803d',
-  berry: '#9d174d',
-  sienna: '#9a3412',
-  plum: '#5b21b6',
+  ink: '#18221f',
+  teal: '#0f6a60',
+  slate: '#3a4d5c',
+  ochre: '#b86b0a',
+  cobalt: '#1f4172',
+  sage: '#2b6e44',
+  berry: '#8e2e4e',
+  sienna: '#a84a26',
+  plum: '#523b82',
 };
 
 const STAGE_META = {
@@ -804,7 +804,7 @@ function buildRfElements({
 
   const rfEdges = visibleEdgeList.map((edgeInfo) => {
     const activeColor = TONE_HEX[edgeInfo.tone] ?? '#475569';
-    const strokeColor = edgeInfo.isCollapsed ? '#cbd5e1' : activeColor;
+    const strokeColor = edgeInfo.isCollapsed ? '#cfc6b6' : activeColor;
     const isDashed = edgeInfo.dashed || edgeInfo.isCollapsed;
     const shouldAnimate =
       !edgeInfo.isCollapsed &&
@@ -1500,7 +1500,7 @@ function PathTreeCanvas({ pathId }) {
             variant={BackgroundVariant.Dots}
             gap={24}
             size={1.25}
-            color="#d8dfe9"
+            color="#d8d0c2"
           />
           <Controls showInteractive={false} position="bottom-left" />
         </ReactFlow>

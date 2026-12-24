@@ -1,0 +1,103 @@
+/* Design System Tokens — Warm Ivory + Peacock Pine + Mineral Palette */
+
+:root {
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Surfaces (Warm Ivory / Sand) */
+  --surface-canvas: #fbf9f5;
+  --surface-card: #ffffff;
+  --surface-well: #f3efe8;
+  --surface-hover: #f7f3ec;
+  --surface-glass: rgba(251, 249, 245, 0.88);
+
+  /* Hairlines & Borders (Warm Stone) */
+  --border-subtle: #e6dfd3;
+  --border-strong: #cfc6b6;
+
+  /* Ink (Deep Pine-Charcoal) */
+  --ink-primary: #18221f;
+  --ink-secondary: #4b5853;
+  --ink-muted: #6e7b75;
+
+  /* Brand Primary (Peacock Pine) */
+  --brand-primary: #0e4d45;
+  --brand-primary-hover: #0a3b35;
+  --brand-soft: #e8f3f0;
+  --brand-border: #a7cfc8;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Border radii */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+
+  /* Warm-tinted elevations (based on #18221F ink) */
+  --shadow-xs: 0 1px 2px rgba(24, 34, 31, 0.05);
+  --shadow-card: 0 3px 12px -4px rgba(24, 34, 31, 0.08),
+    0 1px 3px rgba(24, 34, 31, 0.04);
+  --shadow-card-hover: 0 14px 30px -10px rgba(24, 34, 31, 0.14),
+    0 4px 10px -3px rgba(24, 34, 31, 0.06);
+  --shadow-hero: 0 14px 34px -12px rgba(31, 65, 114, 0.22),
+    0 3px 10px -2px rgba(24, 34, 31, 0.06);
+  --shadow-drawer: -12px 0 36px -12px rgba(24, 34, 31, 0.16),
+    0 8px 24px rgba(24, 34, 31, 0.08);
+  --shadow-sheet: 0 -16px 40px -10px rgba(24, 34, 31, 0.2);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms;
+  --t-mid: 280ms;
+  --t-fade: 380ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background:
+    radial-gradient(ellipse 900px 420px at 14% -8%, rgba(14, 77, 69, 0.055), transparent 65%),
+    radial-gradient(ellipse 760px 360px at 92% -4%, rgba(184, 107, 10, 0.045), transparent 60%),
+    var(--surface-canvas);
+  min-height: 100vh;
+}
+
+button,
+select,
+input {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
