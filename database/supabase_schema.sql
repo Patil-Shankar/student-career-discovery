@@ -84,6 +84,7 @@ create table if not exists public.eligibility_rules (
   confidence numeric(4,3) check (confidence >= 0 and confidence <= 1),
   route_label text,
   is_active boolean not null default true,
+  is_published boolean not null default false,
   created_at timestamptz not null default now()
 );
 
