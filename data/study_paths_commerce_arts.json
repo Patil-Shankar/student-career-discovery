@@ -1,0 +1,753 @@
+[
+    {
+        "id": "b-com-general-honours",
+        "name": "B.Com (General/Honours, with specialization options)",
+        "category": "Commerce & Accounting",
+        "stream_tags": [
+            "COMMERCE"
+        ],
+        "entrance_exams": [
+            "CUET-UG"
+        ],
+        "eligibility": "12th with Commerce or equivalent from a recognized board; university-specific cutoffs apply",
+        "degree": "Bachelor of Commerce (General / Honours)",
+        "duration": "3-4 years",
+        "example_colleges": [
+            "University of Delhi",
+            "Christ University",
+            "St. Xavier's College Mumbai"
+        ],
+        "next_steps": [
+            "M.Com",
+            "MBA",
+            "CA",
+            "CFA",
+            "Accounting & audit roles"
+        ],
+        "earning_estimate": "₹3-7 LPA starting (estimate)",
+        "interest_tags": [
+            "Problem solving",
+            "Forecasting",
+            "Regulation"
+        ],
+        "source_links": [
+            "https://cuet.nta.nic.in/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "chartered-accountancy-ca",
+        "name": "Chartered Accountancy (CA)",
+        "category": "Accounting & Taxation",
+        "stream_tags": [
+            "COMMERCE",
+            "ARTS"
+        ],
+        "entrance_exams": [
+            "CA Foundation"
+        ],
+        "eligibility": "Passed or appearing in 12th from a recognized board; direct entry exemptions exist for graduates",
+        "degree": "Chartered Accountant (ICAI qualification)",
+        "duration": "3-5 years (including articleship)",
+        "example_colleges": [
+            "Institute of Chartered Accountants of India (ICAI)"
+        ],
+        "next_steps": [
+            "Statutory audit",
+            "Tax advisory",
+            "CFO track",
+            "Practice"
+        ],
+        "earning_estimate": "₹7-15 LPA starting (estimate)",
+        "interest_tags": [
+            "Math rigor",
+            "Regulation",
+            "Problem solving"
+        ],
+        "source_links": [
+            "https://www.careers360.com/commerce/articles/ca-foundation-eligibility-criteria",
+            "https://www.pw.live/ca/exams/ca-eligibility"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "company-secretary-cs",
+        "name": "Company Secretary (CS)",
+        "category": "Corporate Governance",
+        "stream_tags": [
+            "COMMERCE",
+            "ARTS"
+        ],
+        "entrance_exams": [
+            "CSEET"
+        ],
+        "eligibility": "Passed or appearing in 10+2 (Commerce, Arts, or Science; Fine Arts excluded from CSEET)",
+        "degree": "Company Secretary (ICSI qualification)",
+        "duration": "2-4 years (including practical training)",
+        "example_colleges": [
+            "Institute of Company Secretaries of India (ICSI)"
+        ],
+        "next_steps": [
+            "Corporate compliance",
+            "Board advisory",
+            "Legal governance",
+            "LLB"
+        ],
+        "earning_estimate": "₹5-10 LPA starting (estimate)",
+        "interest_tags": [
+            "Regulation",
+            "Policy",
+            "Leadership"
+        ],
+        "source_links": [
+            "https://www.careers360.com/commerce/articles/cseet-eligibility-criteria",
+            "https://galgotiasonline.edu.in/blog/cseet-company-secretary-entrance-exam/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "cost-management-accountancy-cma",
+        "name": "Cost and Management Accountancy (CMA)",
+        "category": "Accounting & Costing",
+        "stream_tags": [
+            "COMMERCE",
+            "ARTS"
+        ],
+        "entrance_exams": [
+            "CMA Foundation"
+        ],
+        "eligibility": "Passed 10+2 or equivalent from a recognized board; provisional admission rules apply",
+        "degree": "Cost and Management Accountant (ICMAI qualification)",
+        "duration": "3-4 years (including practical training)",
+        "example_colleges": [
+            "Institute of Cost Accountants of India (ICMAI)"
+        ],
+        "next_steps": [
+            "Cost audit",
+            "FP&A",
+            "Manufacturing finance",
+            "Advisory"
+        ],
+        "earning_estimate": "₹6-12 LPA starting (estimate)",
+        "interest_tags": [
+            "Math-heavy",
+            "Forecasting",
+            "Systems"
+        ],
+        "source_links": [
+            "https://icmai.in/ClntStudents/CourseEligibility",
+            "https://icmai.in/ClntStudents/Student_Admission"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "bba-bms-management",
+        "name": "BBA / BMS (Management & Operations)",
+        "category": "Management",
+        "stream_tags": [
+            "COMMERCE",
+            "ARTS"
+        ],
+        "entrance_exams": [
+            "CUET-UG",
+            "NPAT",
+            "SET"
+        ],
+        "eligibility": "12th pass from a recognized board; subject and percentage cutoffs vary by institute",
+        "degree": "Bachelor of Business Administration / Management Studies",
+        "duration": "3-4 years",
+        "example_colleges": [
+            "Shaheed Sukhdev College of Business Studies",
+            "NMIMS",
+            "Symbiosis Centre for Management Studies"
+        ],
+        "next_steps": [
+            "MBA",
+            "Operations analyst",
+            "Product management",
+            "Consulting"
+        ],
+        "earning_estimate": "₹3.5-8 LPA starting (estimate)",
+        "interest_tags": [
+            "Leadership",
+            "Systems",
+            "Problem solving"
+        ],
+        "source_links": [
+            "https://cuet.nta.nic.in/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "integrated-programme-management-ipm",
+        "name": "Integrated Programme in Management (IPM)",
+        "category": "Management",
+        "stream_tags": [
+            "COMMERCE",
+            "ARTS"
+        ],
+        "entrance_exams": [
+            "IPMAT",
+            "JIPMAT"
+        ],
+        "eligibility": "10th and 12th pass with institute-specific minimum marks and age limits; no stream restriction",
+        "degree": "Integrated BBA + MBA (IPM)",
+        "duration": "5 years",
+        "example_colleges": [
+            "IIM Indore",
+            "IIM Rohtak",
+            "IIM Ranchi"
+        ],
+        "next_steps": [
+            "Management consulting",
+            "Corporate strategy",
+            "Investment banking"
+        ],
+        "earning_estimate": "₹14-28 LPA post-program (estimate)",
+        "interest_tags": [
+            "Leadership",
+            "Forecasting",
+            "Problem solving"
+        ],
+        "source_links": [
+            "https://iimidr.ac.in/wp-content/uploads/2026/01/AdmissionProcedure_IPM-2026-31_-Domestic-Applicants.pdf",
+            "https://www.iimrohtak.ac.in/ipm-admission.php"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "economics-ug",
+        "name": "Economics (BA / B.Sc / B.Econ)",
+        "category": "Economics & Policy",
+        "stream_tags": [
+            "COMMERCE",
+            "ARTS"
+        ],
+        "entrance_exams": [
+            "CUET-UG"
+        ],
+        "eligibility": "12th pass from a recognized board; Mathematics is required by select Honours/B.Sc Economics programs",
+        "degree": "BA / B.Sc / B.Econ in Economics",
+        "duration": "3-4 years",
+        "example_colleges": [
+            "Shri Ram College of Commerce",
+            "St. Stephen's College Delhi",
+            "Madras School of Economics"
+        ],
+        "next_steps": [
+            "MA/M.Sc Economics",
+            "Policy research",
+            "Economic consulting",
+            "Civil services"
+        ],
+        "earning_estimate": "₹4.5-12 LPA starting (estimate)",
+        "interest_tags": [
+            "Statistics",
+            "Forecasting",
+            "Policy"
+        ],
+        "source_links": [
+            "https://cuet.nta.nic.in/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "banking-finance-insurance",
+        "name": "Banking, Finance & Insurance Studies",
+        "category": "Finance",
+        "stream_tags": [
+            "COMMERCE"
+        ],
+        "entrance_exams": [
+            "CUET-UG"
+        ],
+        "eligibility": "12th with Commerce or equivalent; no standalone national entrance exam separate from university admissions",
+        "degree": "B.Com / BBA in Banking, Finance & Insurance",
+        "duration": "3-4 years",
+        "example_colleges": [
+            "University of Delhi",
+            "NMIMS",
+            "Christ University"
+        ],
+        "next_steps": [
+            "MBA Finance",
+            "Banking exams",
+            "Credit risk",
+            "Insurance operations"
+        ],
+        "earning_estimate": "₹3.5-7.5 LPA starting (estimate)",
+        "interest_tags": [
+            "Insurance",
+            "Risk math",
+            "Forecasting"
+        ],
+        "source_links": [
+            "https://cuet.nta.nic.in/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "global-finance-certifications",
+        "name": "Global Finance & Accounting Tracks (ACCA/CFA/CPA)",
+        "category": "Finance",
+        "stream_tags": [
+            "COMMERCE"
+        ],
+        "entrance_exams": [
+            "ACCA Qualification Exams"
+        ],
+        "eligibility": "Direct entry after 12th requires five subjects including English and Maths/Accounts (65% in two, 50%+ in others); FIA fallback exists",
+        "degree": "ACCA / CFA / CPA Professional Credentials",
+        "duration": "2-4 years (plus experience requirements)",
+        "example_colleges": [
+            "ACCA Global",
+            "CFA Institute",
+            "AICPA & CIMA"
+        ],
+        "next_steps": [
+            "Global audit",
+            "Equity research",
+            "Financial reporting",
+            "Advisory"
+        ],
+        "earning_estimate": "₹6-16 LPA starting (estimate)",
+        "interest_tags": [
+            "Math rigor",
+            "Regulation",
+            "Forecasting"
+        ],
+        "source_links": [
+            "https://www.learningt.com/blog/acca-after-12th/",
+            "https://fintram.com/acca-after-12th-commerce/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "ba-general-honours-humanities",
+        "name": "BA (General/Honours, Social Sciences & Humanities)",
+        "category": "Humanities & Social Sciences",
+        "stream_tags": [
+            "ARTS"
+        ],
+        "entrance_exams": [
+            "CUET-UG"
+        ],
+        "eligibility": "12th pass from a recognized board; university cutoffs vary by discipline",
+        "degree": "Bachelor of Arts (General / Honours)",
+        "duration": "3-4 years",
+        "example_colleges": [
+            "University of Delhi",
+            "Jawaharlal Nehru University",
+            "Presidency University Kolkata"
+        ],
+        "next_steps": [
+            "MA",
+            "Civil services",
+            "Research",
+            "Content & policy"
+        ],
+        "earning_estimate": "₹2.5-6 LPA starting (estimate)",
+        "interest_tags": [
+            "Research",
+            "Policy",
+            "Theory"
+        ],
+        "source_links": [
+            "https://cuet.nta.nic.in/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "journalism-mass-communication",
+        "name": "Journalism & Mass Communication",
+        "category": "Media & Communication",
+        "stream_tags": [
+            "ARTS",
+            "COMMERCE"
+        ],
+        "entrance_exams": [
+            "CUET-UG"
+        ],
+        "eligibility": "12th pass from any stream (Arts/Commerce eligible) from a recognized board",
+        "degree": "Bachelor of Journalism and Mass Communication (BJMC)",
+        "duration": "3-4 years",
+        "example_colleges": [
+            "Indian Institute of Mass Communication",
+            "Xavier Institute of Communications",
+            "University of Delhi"
+        ],
+        "next_steps": [
+            "Broadcast/print reporting",
+            "Strategic communications",
+            "PG journalism",
+            "Media production"
+        ],
+        "earning_estimate": "₹3-6.5 LPA starting (estimate)",
+        "interest_tags": [
+            "Research",
+            "Policy",
+            "Argumentation"
+        ],
+        "source_links": [
+            "https://cuet.nta.nic.in/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "public-policy-international-relations",
+        "name": "Public Policy & International Relations",
+        "category": "Governance & Policy",
+        "stream_tags": [
+            "ARTS",
+            "COMMERCE"
+        ],
+        "entrance_exams": [
+            "CUET-UG"
+        ],
+        "eligibility": "12th pass from a recognized board; university-specific entrance or merit rules apply",
+        "degree": "BA / B.Sc in Public Policy or International Relations",
+        "duration": "3-4 years",
+        "example_colleges": [
+            "Jawaharlal Nehru University",
+            "OP Jindal Global University",
+            "Christ University"
+        ],
+        "next_steps": [
+            "Master of Public Policy",
+            "Think tanks",
+            "Diplomacy/NGOs",
+            "Legislative research"
+        ],
+        "earning_estimate": "₹3.5-8 LPA starting (estimate)",
+        "interest_tags": [
+            "Policy",
+            "Research",
+            "Argumentation"
+        ],
+        "source_links": [
+            "https://cuet.nta.nic.in/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "social-work-bsw",
+        "name": "Social Work (BSW)",
+        "category": "Development & NGOs",
+        "stream_tags": [
+            "ARTS"
+        ],
+        "entrance_exams": [
+            "CUET-UG"
+        ],
+        "eligibility": "12th pass from a recognized board; interview/aptitude checks may apply at select institutes",
+        "degree": "Bachelor of Social Work (BSW)",
+        "duration": "3-4 years",
+        "example_colleges": [
+            "Tata Institute of Social Sciences",
+            "University of Delhi",
+            "Loyola College Chennai"
+        ],
+        "next_steps": [
+            "MSW",
+            "Community development",
+            "CSR programs",
+            "Policy advocacy"
+        ],
+        "earning_estimate": "₹2.5-5.5 LPA starting (estimate)",
+        "interest_tags": [
+            "Counseling",
+            "Service",
+            "Field work"
+        ],
+        "source_links": [
+            "https://cuet.nta.nic.in/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "languages-linguistics-translation",
+        "name": "Languages, Linguistics & Translation Studies",
+        "category": "Languages & Literature",
+        "stream_tags": [
+            "ARTS"
+        ],
+        "entrance_exams": [
+            "CUET-UG"
+        ],
+        "eligibility": "12th pass from a recognized board; language proficiency tests may apply",
+        "degree": "BA (Hons) in Languages / Linguistics",
+        "duration": "3-4 years",
+        "example_colleges": [
+            "The English and Foreign Languages University",
+            "Jawaharlal Nehru University",
+            "University of Delhi"
+        ],
+        "next_steps": [
+            "MA Linguistics",
+            "Localization/Translation",
+            "Publishing",
+            "Interpretation"
+        ],
+        "earning_estimate": "₹3-7 LPA starting (estimate)",
+        "interest_tags": [
+            "Research",
+            "Theory",
+            "Practice"
+        ],
+        "source_links": [
+            "https://cuet.nta.nic.in/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "fine-performing-arts-bfa-bpa",
+        "name": "Fine & Performing Arts (BFA / BPA)",
+        "category": "Visual & Performing Arts",
+        "stream_tags": [
+            "ARTS"
+        ],
+        "entrance_exams": [
+            "CUET-UG"
+        ],
+        "eligibility": "12th pass from a recognized board plus portfolio review or practical audition",
+        "degree": "Bachelor of Fine Arts (BFA) / Bachelor of Performing Arts (BPA)",
+        "duration": "4 years",
+        "example_colleges": [
+            "College of Art Delhi",
+            "Kalakshetra Foundation",
+            "MS University of Baroda"
+        ],
+        "next_steps": [
+            "MFA/MPA",
+            "Studio practice",
+            "Stage/screen arts",
+            "Curatorial work"
+        ],
+        "earning_estimate": "₹2.5-6 LPA starting (estimate)",
+        "interest_tags": [
+            "Visual thinking",
+            "Drafting",
+            "Practice"
+        ],
+        "source_links": [
+            "https://cuet.nta.nic.in/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "integrated-teacher-education-itep",
+        "name": "Integrated Teacher Education (BA-B.Ed / B.Com-B.Ed)",
+        "category": "Education",
+        "stream_tags": [
+            "ARTS",
+            "COMMERCE"
+        ],
+        "entrance_exams": [
+            "NCET"
+        ],
+        "eligibility": "12th pass from a recognized board under NCTE-recognized ITEP admission rules",
+        "degree": "Integrated Teacher Education Programme (BA-B.Ed / B.Com-B.Ed)",
+        "duration": "4 years",
+        "example_colleges": [
+            "Regional Institutes of Education (NCERT)",
+            "Central Universities offering ITEP"
+        ],
+        "next_steps": [
+            "School teaching",
+            "M.Ed",
+            "Curriculum design",
+            "Education administration"
+        ],
+        "earning_estimate": "₹3-6.5 LPA starting (estimate)",
+        "interest_tags": [
+            "Leadership",
+            "Service",
+            "Practice"
+        ],
+        "source_links": [
+            "https://cuet.nta.nic.in/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "hospitality-tourism-management",
+        "name": "Hospitality & Tourism Management (BHM / BTTM)",
+        "category": "Hospitality",
+        "stream_tags": [
+            "COMMERCE",
+            "ARTS"
+        ],
+        "entrance_exams": [
+            "NCHMCT JEE"
+        ],
+        "eligibility": "12th pass from a recognized board with English as a subject",
+        "degree": "Bachelor of Hotel Management (BHM) / BTTM",
+        "duration": "3-4 years",
+        "example_colleges": [
+            "Institute of Hotel Management Pusa",
+            "IHM Bengaluru",
+            "IHM Mumbai"
+        ],
+        "next_steps": [
+            "Hotel operations",
+            "Tourism boards",
+            "Hospitality MBA",
+            "Event management"
+        ],
+        "earning_estimate": "₹2.8-6 LPA starting (estimate)",
+        "interest_tags": [
+            "Service",
+            "Travel",
+            "Systems"
+        ],
+        "source_links": [
+            "https://cuet.nta.nic.in/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "digital-marketing-brand-strategy",
+        "name": "Digital Marketing & Brand Strategy",
+        "category": "Marketing & Media",
+        "stream_tags": [
+            "COMMERCE",
+            "ARTS"
+        ],
+        "entrance_exams": [
+            "CUET-UG"
+        ],
+        "eligibility": "12th pass from a recognized board; offered via BBA/B.Com/BA marketing tracks",
+        "degree": "BBA / B.Com / BA (Marketing & Brand Strategy)",
+        "duration": "3-4 years",
+        "example_colleges": [
+            "NMIMS",
+            "Christ University",
+            "MICA"
+        ],
+        "next_steps": [
+            "Performance marketing",
+            "Brand management",
+            "MBA Marketing",
+            "Growth consulting"
+        ],
+        "earning_estimate": "₹3-7 LPA starting (estimate)",
+        "interest_tags": [
+            "Forecasting",
+            "Visual thinking",
+            "Problem solving"
+        ],
+        "source_links": [
+            "https://cuet.nta.nic.in/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "library-information-science",
+        "name": "Library & Information Science (BLIS)",
+        "category": "Information Management",
+        "stream_tags": [
+            "ARTS",
+            "COMMERCE"
+        ],
+        "entrance_exams": [],
+        "eligibility": "Recognized qualifying qualification per university rules (commonly bachelor's or integrated UG/PG tracks)",
+        "degree": "Bachelor of Library and Information Science (BLIS)",
+        "duration": "1-3 years",
+        "example_colleges": [
+            "University of Delhi",
+            "Banaras Hindu University",
+            "Jadavpur University"
+        ],
+        "next_steps": [
+            "MLIS",
+            "Archival management",
+            "Digital repositories",
+            "Research librarianship"
+        ],
+        "earning_estimate": "₹2.5-5.5 LPA starting (estimate)",
+        "interest_tags": [
+            "Systems",
+            "Research",
+            "Evidence"
+        ],
+        "source_links": [
+            "https://cuet.nta.nic.in/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    },
+    {
+        "id": "archaeology-museology-heritage",
+        "name": "Archaeology, Museology & Heritage Studies",
+        "category": "Heritage & Culture",
+        "stream_tags": [
+            "ARTS"
+        ],
+        "entrance_exams": [
+            "CUET-UG"
+        ],
+        "eligibility": "12th pass from a recognized board; specialization typically deepens at PG level",
+        "degree": "BA / B.Sc in Archaeology & Heritage Studies",
+        "duration": "3-4 years",
+        "example_colleges": [
+            "Deccan College Post-Graduate and Research Institute",
+            "Banaras Hindu University",
+            "University of Calcutta"
+        ],
+        "next_steps": [
+            "MA Archaeology",
+            "ASI/Museum roles",
+            "Conservation",
+            "Heritage policy"
+        ],
+        "earning_estimate": "₹2.5-6 LPA starting (estimate)",
+        "interest_tags": [
+            "Evidence",
+            "Field work",
+            "Research"
+        ],
+        "source_links": [
+            "https://cuet.nta.nic.in/"
+        ],
+        "collected_date": "2026-12-25",
+        "verification_status": "needs_review",
+        "is_published": false
+    }
+]
