@@ -1403,6 +1403,37 @@
   color: var(--ink-primary);
 }
 
+/* Exam Scope callout inside Detail Drawer */
+.pt-scope-box {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.44;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-canvas);
+  color: var(--ink-primary);
+}
+
+.pt-scope-box.is-national {
+  background: #edf2f9;
+  border-color: #98b2d4;
+  color: #18345c;
+}
+
+.pt-scope-box.is-mixed {
+  background: #fdf5e6;
+  border-color: #e8c684;
+  color: #8c4f06;
+}
+
+.pt-scope-box.is-varies {
+  background: var(--surface-well);
+  border-color: var(--border-strong);
+  color: var(--ink-secondary);
+}
+
 /* Empty / Error / Loading states */
 .pt-state-card {
   background: var(--surface-card);

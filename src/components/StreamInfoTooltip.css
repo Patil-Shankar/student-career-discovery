@@ -1,0 +1,117 @@
+/* StreamInfoTooltip — Lightweight PCM/PCB disclaimer popover */
+
+.sit-root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+.sit-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-card);
+  color: var(--ink-muted);
+  cursor: pointer;
+  line-height: 1;
+  transition: background var(--t-fast) var(--ease-editorial),
+    color var(--t-fast) var(--ease-editorial),
+    border-color var(--t-fast) var(--ease-editorial);
+}
+
+.sit-root.is-compact .sit-btn {
+  width: 15px;
+  height: 15px;
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+  opacity: 0.72;
+}
+
+.sit-btn:hover,
+.sit-btn[aria-expanded='true'] {
+  background: var(--brand-soft);
+  border-color: var(--brand-border);
+  color: var(--brand-primary);
+  opacity: 1;
+}
+
+.sit-btn:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.sit-popover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(290px, calc(100vw - 36px));
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--ink-primary);
+  color: #fbf9f5;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 450;
+  line-height: 1.48;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  white-space: normal;
+  box-shadow: 0 12px 28px -8px rgba(24, 34, 31, 0.35);
+  z-index: 60;
+  animation: sit-fade 150ms var(--ease-editorial) both;
+}
+
+.sit-root.is-align-left .sit-popover {
+  left: 0;
+  transform: none;
+}
+
+.sit-root.is-align-right .sit-popover {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+@keyframes sit-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px) translateX(-50%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateX(-50%);
+  }
+}
+
+.sit-root.is-align-left .sit-popover,
+.sit-root.is-align-right .sit-popover {
+  animation-name: sit-fade-edge;
+}
+
+@keyframes sit-fade-edge {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sit-popover {
+    animation: none;
+  }
+}

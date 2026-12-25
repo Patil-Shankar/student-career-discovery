@@ -297,6 +297,53 @@
   line-height: 1;
 }
 
+/* Pill wrapper pairing a tag button with a sibling tooltip icon (no nested buttons) */
+.iq-tag-wrap {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-canvas);
+  color: var(--ink-primary);
+  padding-right: 8px;
+  transition: background var(--t-fast) var(--ease-editorial),
+    border-color var(--t-fast) var(--ease-editorial),
+    color var(--t-fast) var(--ease-editorial);
+}
+
+.iq-tag-wrap:hover {
+  border-color: var(--tone-border);
+  background: var(--tone-soft);
+  color: var(--tone-text);
+}
+
+.iq-tag-wrap.is-selected {
+  background: var(--tone);
+  border-color: var(--tone);
+  color: #fbf9f5;
+  box-shadow: 0 4px 12px -4px rgba(var(--tone-rgb), 0.45);
+}
+
+.iq-tag-chip-inner {
+  border: 0;
+  background: transparent;
+  padding: 7px 4px 7px 13px;
+  box-shadow: none;
+  color: inherit;
+}
+
+.iq-tag-chip-inner:hover,
+.iq-tag-chip-inner.is-selected {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: inherit;
+}
+
+.iq-tag-wrap .sit-root {
+  margin-left: 2px;
+}
+
 /* Error bar */
 .iq-error-bar {
   margin-bottom: var(--space-3);

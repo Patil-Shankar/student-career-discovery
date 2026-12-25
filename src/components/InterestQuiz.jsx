@@ -1,5 +1,10 @@
 import { useState } from 'react';
-import { formatTagLabel, INTEREST_CATEGORIES } from '../data/quizTags.js';
+import {
+  formatTagLabel,
+  INTEREST_CATEGORIES,
+  INTEREST_TAG_TOOLTIPS,
+} from '../data/quizTags.js';
+import StreamInfoTooltip from './StreamInfoTooltip.jsx';
 import './InterestQuiz.css';
 
 export default function InterestQuiz({
@@ -45,7 +50,9 @@ export default function InterestQuiz({
           Pick the topics that sound genuinely interesting —{' '}
           <strong>3–6 gives the most useful results</strong>. We&apos;ll show
           the best-fitting science paths first and tell you which stream
-          (PCM/PCB) each one requires.
+          (PCM/PCB)
+          <StreamInfoTooltip label="About PCM and PCB labels" /> each one
+          requires.
         </p>
 
         {onBrowseAll && (
@@ -75,6 +82,38 @@ export default function InterestQuiz({
             <div className="iq-tag-grid">
               {category.tags.map((tag) => {
                 const selected = selectedTags.includes(tag);
+                const tooltip = INTEREST_TAG_TOOLTIPS[tag];
+
+                if (tooltip) {
+                  return (
+                    <span
+                      key={tag}
+                      className={`iq-tag-wrap ${selected ? 'is-selected' : ''}`}
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={selected}
+                        className={`iq-tag-chip iq-tag-chip-inner ${
+                          selected ? 'is-selected' : ''
+                        }`}
+                        onClick={() => handleToggleTag(tag)}
+                      >
+                        <span>{formatTagLabel(tag)}</span>
+                        {selected && (
+                          <span className="iq-tag-check" aria-hidden="true">
+                            ✓
+                          </span>
+                        )}
+                      </button>
+                      <StreamInfoTooltip
+                        compact
+                        text={tooltip}
+                        label={`What ${formatTagLabel(tag)} means`}
+                      />
+                    </span>
+                  );
+                }
+
                 return (
                   <button
                     key={tag}

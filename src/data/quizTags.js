@@ -124,6 +124,54 @@ export const INTEREST_CATEGORIES = [
   },
 ];
 
+export const INTEREST_TAG_TOOLTIPS = {
+  agribusiness:
+    'the business side of farming — buying, selling, and managing agricultural products and supply chains',
+  'applied skills':
+    'practical, hands-on skills used directly on the job, rather than mostly theory',
+  'clinical care':
+    'direct, hands-on care given to patients, like in a hospital or clinic',
+  'early entry':
+    'you can start working in this field soon after your course, without years of extra training first',
+  'fast ROI':
+    'you start earning relatively soon after finishing, compared to longer degree paths',
+  formulation:
+    'designing the exact mix or recipe of a product, like a medicine or chemical',
+  'holistic care':
+    'treating the whole person — body, mind, and lifestyle — not just one illness',
+  'lab fundamentals':
+    'basic hands-on laboratory skills — using equipment, running experiments, handling samples',
+  'long horizon':
+    'this path takes many years of study and training before you start actually working in it',
+  'math rigor':
+    'careful, precise, step-by-step mathematical thinking — proofs and exact logic, not just calculation',
+  'math-heavy':
+    'this field relies heavily on mathematics as a core, everyday skill',
+  'patent/IP law':
+    'legal work protecting inventions, designs, and creative work',
+  practice:
+    'hands-on, real-world application of your training, as opposed to classroom study',
+  'precision craft':
+    'careful, exact, detail-focused hands-on work where small mistakes matter',
+  prototyping:
+    'building early test versions of a product or design before the final version',
+  regulation:
+    'following official rules and standards set by government or industry bodies',
+  rehab:
+    'helping people recover physical or mental abilities after illness or injury',
+  'risk math':
+    'using mathematics to measure and predict risk, often used in insurance and finance',
+  'shop floor':
+    'hands-on work done directly in a factory or workshop, not in an office',
+  'soil/climate':
+    'working directly with land, weather, and environmental conditions, as in farming or environmental science',
+  'textile ops':
+    'the practical, operational side of producing fabric and clothing',
+  UX: "short for 'user experience' — designing how easy and pleasant a product or app is to use",
+  'wet lab':
+    'a lab where you work physically with chemicals, samples, or living matter, not just computers/data',
+};
+
 export function formatTagLabel(tag) {
   if (!tag || typeof tag !== 'string') return '';
   return tag.charAt(0).toUpperCase() + tag.slice(1);

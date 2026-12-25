@@ -10,6 +10,7 @@ import {
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { getPathGraph } from '../../lib/pathData.js';
+import { getExamScope } from '../data/examScope.js';
 import { findGlossaryEntries } from '../data/glossary.js';
 import { NodeIcon, pathTreeNodeTypes } from './PathTreeNodes.jsx';
 import './PathTree.css';
@@ -940,6 +941,7 @@ function DetailDrawer({ detail, onClose }) {
   const earningEstimate = studyPath?.earning_estimate || null;
   const displayDescription = formatDisplayDescription(node.description);
   const displayEdgeNote = formatDisplayInterpretation(edgeNote);
+  const examScope = kind === 'exam' ? getExamScope(node.label) : null;
   const glossaryEntries = findGlossaryEntries(
     [node.label, examConditions?.original_entrance_exam_label]
       .filter(Boolean)
@@ -1046,6 +1048,16 @@ function DetailDrawer({ detail, onClose }) {
                   ))}
                 </div>
               )}
+            </section>
+          )}
+
+          {/* Exam scope (National / Mixed / Varies by state or institute) */}
+          {examScope && (
+            <section className="pt-drawer-section">
+              <span className="pt-drawer-section-label">Scope</span>
+              <p className={`pt-scope-box is-${examScope.variant}`}>
+                {examScope.label}
+              </p>
             </section>
           )}
 

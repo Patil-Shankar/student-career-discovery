@@ -1,4 +1,5 @@
 import { formatTagLabel, RESULTS_STREAM_FILTERS } from '../data/quizTags.js';
+import StreamInfoTooltip from './StreamInfoTooltip.jsx';
 import './MatchResults.css';
 
 // Renders stream eligibility directly from study_paths.stream_tags ('PCM', 'PCB') — zero translation.
@@ -78,7 +79,14 @@ export default function MatchResults({
 
       {/* Optional secondary stream filter — applied after viewing broad interest matches */}
       <div className="mr-filter-bar">
-        <span className="mr-filter-label">Filter by stream (optional):</span>
+        <span className="mr-filter-label">
+          Filter by stream (optional)
+          <StreamInfoTooltip
+            label="About PCM and PCB filter labels"
+            align="left"
+          />
+          :
+        </span>
         <div
           className="mr-segmented"
           role="group"
@@ -154,6 +162,11 @@ export default function MatchResults({
                       className={`mr-stream-badge is-${streamBadge.variant}`}
                     >
                       {streamBadge.text}
+                      <StreamInfoTooltip
+                        compact
+                        align="right"
+                        label="About PCM and PCB stream labels"
+                      />
                     </span>
                   )}
                 </div>
@@ -204,7 +217,7 @@ export default function MatchResults({
                     ))}
                     {matchedTags.length === 0 && (
                       <span className="mr-no-overlap">
-                        No direct tag overlap yet — add a few more interests
+                        Not matched to your current interests, but a broad option worth a look — try adding more interests to see if it fits better.
                       </span>
                     )}
                   </div>
