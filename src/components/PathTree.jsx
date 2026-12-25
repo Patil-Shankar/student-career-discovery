@@ -10,6 +10,7 @@ import {
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { getPathGraph } from '../../lib/pathData.js';
+import { findGlossaryEntries } from '../data/glossary.js';
 import { NodeIcon, pathTreeNodeTypes } from './PathTreeNodes.jsx';
 import './PathTree.css';
 
@@ -56,14 +57,16 @@ const STAGE_META = {
   6: { step: '07', label: 'Next steps', sublabel: 'Outcomes', tone: 'berry', icon: 'compass' },
 };
 
+const HINT_STORAGE_KEY = 'scd_path_tree_hint_dismissed';
+
 const LAYER_WIDTH = {
-  0: 230, // Class 10 pill
-  1: 196, // Stream
-  2: 222, // Class 11–12 stage
-  3: 204, // Exam ticket
-  4: 296, // Hero Course
-  5: 236, // Qualification certificate
-  6: 200, // Next steps
+  0: 250, // Class 10 pill
+  1: 212, // Stream
+  2: 244, // Class 11–12 stage
+  3: 226, // Exam ticket
+  4: 320, // Hero Course
+  5: 256, // Qualification certificate
+  6: 218, // Next steps
 };
 
 const COLLAPSED_WIDTH = {
@@ -867,6 +870,42 @@ function formatConditionValue(value) {
   return value.replace(/_/g, ' ');
 }
 
+function normalizeTemplateKey(text) {
+  return text.trim().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').toLowerCase();
+}
+
+const NODE_DESCRIPTION_SUBSTITUTIONS = {
+  'next-step label preserved from the original next_steps array.':
+    'One possible direction after this stage — details are still being compiled.',
+  'entrance/admission option listed in the source record; not established as mandatory for every institution.':
+    'Listed as an entry option — exact requirements vary by institution.',
+  "qualification / award wording taken from this study path's degree field.":
+    null,
+};
+
+const EDGE_INTERPRETATION_SUBSTITUTIONS = {
+  'possible next direction from the source record; not a guaranteed sequence.':
+    'This is one path forward, not the only one — sequencing can vary.',
+};
+
+function formatDisplayDescription(text) {
+  if (!text || typeof text !== 'string') return null;
+  const key = normalizeTemplateKey(text);
+  if (Object.prototype.hasOwnProperty.call(NODE_DESCRIPTION_SUBSTITUTIONS, key)) {
+    return NODE_DESCRIPTION_SUBSTITUTIONS[key];
+  }
+  return text;
+}
+
+function formatDisplayInterpretation(text) {
+  if (!text || typeof text !== 'string') return null;
+  const key = normalizeTemplateKey(text);
+  if (Object.prototype.hasOwnProperty.call(EDGE_INTERPRETATION_SUBSTITUTIONS, key)) {
+    return EDGE_INTERPRETATION_SUBSTITUTIONS[key];
+  }
+  return text;
+}
+
 function DetailDrawer({ detail, onClose }) {
   if (!detail) return null;
   const {
@@ -899,6 +938,13 @@ function DetailDrawer({ detail, onClose }) {
   const durationText =
     studyPath?.duration || node?.metadata?.duration || duration || null;
   const earningEstimate = studyPath?.earning_estimate || null;
+  const displayDescription = formatDisplayDescription(node.description);
+  const displayEdgeNote = formatDisplayInterpretation(edgeNote);
+  const glossaryEntries = findGlossaryEntries(
+    [node.label, examConditions?.original_entrance_exam_label]
+      .filter(Boolean)
+      .join(' ')
+  );
 
   return (
     <>
@@ -943,18 +989,33 @@ function DetailDrawer({ detail, onClose }) {
             </div>
           )}
 
-          {/* Verbatim description from Supabase */}
-          {node.description && (
+          {/* Node description (display-layer cleanup for known import templates only) */}
+          {displayDescription && (
             <section className="pt-drawer-section">
               <span className="pt-drawer-section-label">Description</span>
-              <p className="pt-drawer-text">{node.description}</p>
+              <p className="pt-drawer-text">{displayDescription}</p>
             </section>
           )}
 
-          {edgeNote && (
+          {/* Static glossary expansions when label/exam name contains a listed term */}
+          {glossaryEntries.length > 0 && (
+            <section className="pt-drawer-section">
+              <span className="pt-drawer-section-label">Terms explained</span>
+              <dl className="pt-glossary-list">
+                {glossaryEntries.map(({ term, definition }) => (
+                  <div key={term} className="pt-glossary-item">
+                    <dt className="pt-glossary-term">{term}</dt>
+                    <dd className="pt-glossary-def">{definition}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+
+          {displayEdgeNote && (
             <section className="pt-drawer-section">
               <span className="pt-drawer-section-label">Pathway note</span>
-              <p className="pt-drawer-text">{edgeNote}</p>
+              <p className="pt-drawer-text">{displayEdgeNote}</p>
             </section>
           )}
 
@@ -1127,6 +1188,22 @@ function PathTreeCanvas({ pathId }) {
   const [activeByParent, setActiveByParent] = useState({});
   const [direction, setDirection] = useState('TB');
   const [inspectedNodeId, setInspectedNodeId] = useState(null);
+  const [showHintBanner, setShowHintBanner] = useState(() => {
+    try {
+      return window.localStorage.getItem(HINT_STORAGE_KEY) !== 'true';
+    } catch {
+      return true;
+    }
+  });
+
+  const handleDismissHint = useCallback(() => {
+    setShowHintBanner(false);
+    try {
+      window.localStorage.setItem(HINT_STORAGE_KEY, 'true');
+    } catch {
+      // Ignore storage errors (private browsing / restricted storage)
+    }
+  }, []);
 
   const { fitView } = useReactFlow();
   const prevViewKeyRef = useRef('');
@@ -1244,7 +1321,8 @@ function PathTreeCanvas({ pathId }) {
         typeof window !== 'undefined' &&
         window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       fitView({
-        padding: 0.22,
+        padding: 0.2,
+        minZoom: 0.56,
         maxZoom,
         duration: prefersReduced ? 0 : 400,
       });
@@ -1470,6 +1548,21 @@ function PathTreeCanvas({ pathId }) {
         </ol>
       </nav>
 
+      {showHintBanner && (
+        <div className="pt-hint-banner" role="status">
+          <span className="pt-hint-text">
+            Tap any card to unlock the next step. Colors show the type of stage.
+          </span>
+          <button
+            type="button"
+            className="pt-hint-dismiss"
+            onClick={handleDismissHint}
+          >
+            Got it
+          </button>
+        </div>
+      )}
+
       <div className="pt-legend" aria-label="Node shape and color legend">
         {LEGEND_ITEMS.map((item) => (
           <span key={item.key} className={`pt-legend-item pt-tone-${item.tone}`}>
@@ -1486,8 +1579,8 @@ function PathTreeCanvas({ pathId }) {
           nodeTypes={pathTreeNodeTypes}
           onNodeClick={handleNodeClick}
           fitView
-          fitViewOptions={{ padding: 0.22, maxZoom: 1.05 }}
-          minZoom={0.28}
+          fitViewOptions={{ padding: 0.2, minZoom: 0.56, maxZoom: 1.05 }}
+          minZoom={0.32}
           maxZoom={1.6}
           nodesDraggable={false}
           nodesConnectable={false}

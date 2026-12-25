@@ -42,10 +42,16 @@
 
 /* Brand block */
 .app-brand {
-  display: flex;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  display: inline-flex;
   align-items: center;
   gap: var(--space-3);
   min-width: 0;
+  cursor: pointer;
 }
 
 .app-logo-mark {
@@ -76,7 +82,6 @@
   letter-spacing: -0.025em;
   line-height: 1.15;
   color: var(--ink-primary);
-  margin: 0;
 }
 
 .app-brand-tagline {
@@ -86,33 +91,42 @@
   line-height: 1.25;
 }
 
-/* Minimal nav + styled path selector */
-.app-header-right {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
+/* Clean minimal nav */
 .app-nav {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .app-nav-pill {
+  appearance: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--brand-primary);
-  background: linear-gradient(180deg, var(--brand-soft) 0%, rgba(232, 243, 240, 0.55) 100%);
-  border: 1px solid var(--brand-border);
+  color: var(--ink-secondary);
+  background: transparent;
+  border: 1px solid transparent;
   border-radius: var(--r-pill);
   padding: 5px 12px;
   letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease-editorial),
+    border-color var(--t-fast) var(--ease-editorial),
+    color var(--t-fast) var(--ease-editorial);
+}
+
+.app-nav-pill:hover:not(.is-active) {
+  background: var(--surface-well);
+  color: var(--ink-primary);
+}
+
+.app-nav-pill.is-active {
+  color: var(--brand-primary);
+  background: linear-gradient(180deg, var(--brand-soft) 0%, rgba(232, 243, 240, 0.55) 100%);
+  border-color: var(--brand-border);
 }
 
 .app-nav-dot {
@@ -122,66 +136,49 @@
   background: var(--brand-primary);
 }
 
-.app-path-picker {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
+/* Contextual bar above PathTree */
+.app-tree-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.app-tree-bar {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-2);
+}
+
+.app-tree-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.app-back-btn {
+  appearance: none;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--ink-primary);
   background: var(--surface-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--r-pill);
-  padding: 4px 12px 4px 12px;
+  padding: 6px 13px;
   box-shadow: var(--shadow-xs);
-  max-width: 100%;
-  transition: border-color var(--t-fast) var(--ease-editorial),
-    box-shadow var(--t-fast) var(--ease-editorial),
-    background var(--t-fast) var(--ease-editorial);
-}
-
-.app-path-picker:hover {
-  border-color: var(--border-strong);
-  background: #fffefb;
-}
-
-.app-path-picker:focus-within {
-  border-color: var(--brand-primary);
-  box-shadow: 0 0 0 3px rgba(14, 77, 69, 0.14);
-}
-
-.app-picker-label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-  white-space: nowrap;
-  letter-spacing: 0.01em;
-}
-
-.app-picker-select {
-  appearance: none;
-  -webkit-appearance: none;
-  border: 0;
-  background: transparent;
-  color: var(--ink-primary);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 3px 20px 3px 2px;
-  max-width: 220px;
-  text-overflow: ellipsis;
   cursor: pointer;
-  outline: none;
+  transition: background var(--t-fast) var(--ease-editorial),
+    border-color var(--t-fast) var(--ease-editorial),
+    transform 100ms var(--ease-editorial);
 }
 
-.app-picker-select:disabled {
-  color: var(--ink-muted);
-  cursor: wait;
+.app-back-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
 }
 
-.app-picker-chevron {
-  position: absolute;
-  right: 11px;
-  pointer-events: none;
-  color: var(--ink-muted);
-  display: inline-flex;
+.app-back-btn:active {
+  transform: scale(0.975);
 }
 
 /* Main workspace area */
@@ -190,7 +187,7 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: var(--space-4) var(--space-4) var(--space-8);
+  padding: var(--space-5) var(--space-4) var(--space-8);
 }
 
 @media (min-width: 768px) {
@@ -201,13 +198,10 @@
     padding: var(--space-3) var(--space-6);
   }
 
-  .app-header-right {
-    justify-content: flex-end;
-    gap: var(--space-3);
-  }
-
-  .app-picker-select {
-    max-width: 260px;
+  .app-tree-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .app-main {

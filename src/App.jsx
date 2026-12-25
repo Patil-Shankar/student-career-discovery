@@ -1,5 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
-import { getAllPaths } from '../lib/pathData.js';
+import { useEffect, useState } from 'react';
+import { getAllPaths, matchPaths } from '../lib/pathData.js';
+import { RESULTS_STREAM_FILTERS } from './data/quizTags.js';
+import InterestQuiz from './components/InterestQuiz.jsx';
+import MatchResults from './components/MatchResults.jsx';
+import PathCombobox from './components/PathCombobox.jsx';
 import PathTree from './components/PathTree.jsx';
 import './App.css';
 
@@ -30,120 +34,226 @@ function CompassMark() {
 }
 
 export default function App() {
-  const [paths, setPaths] = useState([]);
+  // 'quiz' | 'results' | 'tree'
+  const [view, setView] = useState('quiz');
+
+  // Interest-first quiz state (no stream gate beforehand)
+  const [interestTags, setInterestTags] = useState([]);
+  const [streamFilter, setStreamFilter] = useState('both');
+  const [matches, setMatches] = useState([]);
+  const [matching, setMatching] = useState(false);
+  const [matchError, setMatchError] = useState(null);
+
+  // Tree view + secondary "Browse all paths" combobox
   const [selectedPathId, setSelectedPathId] = useState(DEFAULT_PATH_ID);
-  const [loadError, setLoadError] = useState(null);
+  const [allPaths, setAllPaths] = useState([]);
+  const [pathsLoading, setPathsLoading] = useState(false);
+  const [pathsLoadError, setPathsLoadError] = useState(null);
 
   useEffect(() => {
-    let cancelled = false;
+    if (view !== 'tree' || allPaths.length > 0) return;
 
+    let cancelled = false;
+    setPathsLoading(true);
+    setPathsLoadError(null);
     getAllPaths()
       .then((rows) => {
         if (cancelled) return;
-        const list = Array.isArray(rows) ? rows : [];
-        setPaths(list);
-        if (
-          list.length > 0 &&
-          !list.some((item) => item.id === DEFAULT_PATH_ID)
-        ) {
-          setSelectedPathId(list[0].id);
-        }
+        setAllPaths(Array.isArray(rows) ? rows : []);
       })
       .catch((err) => {
         if (cancelled) return;
-        setLoadError(err?.message || 'Could not load study paths list.');
+        setPathsLoadError(err?.message || 'Could not load study paths list.');
+      })
+      .finally(() => {
+        if (!cancelled) setPathsLoading(false);
       });
 
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [view, allPaths.length]);
 
-  const groupedPaths = useMemo(() => {
-    const groups = new Map();
-    for (const p of paths) {
-      const cat = p.category || 'Other';
-      if (!groups.has(cat)) groups.set(cat, []);
-      groups.get(cat).push(p);
+  async function runMatchQuery(filterId, tags, navigateToResults = false) {
+    const filterObj =
+      RESULTS_STREAM_FILTERS.find((f) => f.id === filterId) ??
+      RESULTS_STREAM_FILTERS[0];
+
+    setMatching(true);
+    setMatchError(null);
+
+    try {
+      const result = await matchPaths(filterObj.streamTags, tags);
+      setMatches(Array.isArray(result) ? result : []);
+      if (navigateToResults) {
+        setView('results');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    } catch (err) {
+      setMatchError(
+        err?.message ||
+          'Could not fetch matching paths right now. Please try again.'
+      );
+    } finally {
+      setMatching(false);
     }
+  }
 
-    return Array.from(groups.entries())
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([category, items]) => ({
-        category,
-        items: items.slice().sort((a, b) => a.name.localeCompare(b.name)),
-      }));
-  }, [paths]);
+  function handleQuizSubmit(tags) {
+    setInterestTags(tags);
+    setStreamFilter('both');
+    runMatchQuery('both', tags, true);
+  }
+
+  function handleStreamFilterChange(nextFilterId) {
+    if (nextFilterId === streamFilter || matching) return;
+    setStreamFilter(nextFilterId);
+    // Re-query matchPaths so the top 5 are freshly ranked for that stream (fixes .slice(0, 5) bug)
+    runMatchQuery(nextFilterId, interestTags, false);
+  }
+
+  function handleSelectPath(pathId) {
+    setSelectedPathId(pathId);
+    setView('tree');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleEditInterests() {
+    setView('quiz');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleRetakeQuiz() {
+    setInterestTags([]);
+    setStreamFilter('both');
+    setMatches([]);
+    setMatchError(null);
+    setView('quiz');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleBrowseAll() {
+    setView('tree');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   return (
     <div className="app-shell">
       <header className="app-header">
         <div className="app-header-inner">
-          <div className="app-brand">
+          <button
+            type="button"
+            className="app-brand"
+            onClick={() => setView('quiz')}
+            aria-label="Go to Student Career Discovery quiz home"
+          >
             <span className="app-logo-mark" aria-hidden="true">
               <CompassMark />
             </span>
-            <div className="app-brand-copy">
-              <h1 className="app-brand-name">Student Career Discovery</h1>
+            <span className="app-brand-copy">
+              <span className="app-brand-name">Student Career Discovery</span>
               <span className="app-brand-tagline">
                 Your compass after Class 10
               </span>
-            </div>
-          </div>
+            </span>
+          </button>
 
-          <div className="app-header-right">
-            <nav className="app-nav" aria-label="Primary">
-              <span className="app-nav-pill" aria-current="page">
-                <span className="app-nav-dot" aria-hidden="true" />
-                Path Explorer
-              </span>
-            </nav>
+          <nav className="app-nav" aria-label="Primary">
+            <button
+              type="button"
+              className={`app-nav-pill ${view === 'quiz' ? 'is-active' : ''}`}
+              aria-current={view === 'quiz' ? 'page' : undefined}
+              onClick={() => setView('quiz')}
+            >
+              {view === 'quiz' && <span className="app-nav-dot" aria-hidden="true" />}
+              Interest Quiz
+            </button>
 
-            <label className="app-path-picker" title="Switch study path">
-              <span className="app-picker-label">Exploring</span>
-              <select
-                className="app-picker-select"
-                value={selectedPathId}
-                onChange={(e) => setSelectedPathId(e.target.value)}
-                disabled={paths.length === 0}
-                aria-label="Choose a study path to explore"
+            {interestTags.length > 0 && (
+              <button
+                type="button"
+                className={`app-nav-pill ${view === 'results' ? 'is-active' : ''}`}
+                aria-current={view === 'results' ? 'page' : undefined}
+                onClick={() => setView('results')}
               >
-                {paths.length === 0 && (
-                  <option value={DEFAULT_PATH_ID}>
-                    {loadError ? 'Unable to load paths' : 'Loading paths...'}
-                  </option>
-                )}
-                {groupedPaths.map(({ category, items }) => (
-                  <optgroup key={category} label={category}>
-                    {items.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.name}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
-              <span className="app-picker-chevron" aria-hidden="true">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </span>
-            </label>
-          </div>
+                {view === 'results' && <span className="app-nav-dot" aria-hidden="true" />}
+                Matches{matches.length > 0 ? ` (${matches.length})` : ''}
+              </button>
+            )}
+
+            <button
+              type="button"
+              className={`app-nav-pill ${view === 'tree' ? 'is-active' : ''}`}
+              aria-current={view === 'tree' ? 'page' : undefined}
+              onClick={handleBrowseAll}
+            >
+              {view === 'tree' && <span className="app-nav-dot" aria-hidden="true" />}
+              Path Explorer
+            </button>
+          </nav>
         </div>
       </header>
 
       <main className="app-main">
-        <PathTree pathId={selectedPathId} />
+        {view === 'quiz' && (
+          <InterestQuiz
+            key={interestTags.length === 0 ? 'fresh' : 'edit'}
+            initialInterests={interestTags}
+            submitting={matching}
+            error={matchError}
+            onSubmit={handleQuizSubmit}
+            onBrowseAll={handleBrowseAll}
+          />
+        )}
+
+        {view === 'results' && (
+          <MatchResults
+            matches={matches}
+            interestTags={interestTags}
+            streamFilter={streamFilter}
+            loading={matching}
+            error={matchError}
+            onStreamFilterChange={handleStreamFilterChange}
+            onSelectPath={handleSelectPath}
+            onEditInterests={handleEditInterests}
+            onRetakeQuiz={handleRetakeQuiz}
+          />
+        )}
+
+        {view === 'tree' && (
+          <div className="app-tree-view">
+            <div className="app-tree-bar">
+              <div className="app-tree-nav">
+                {matches.length > 0 && (
+                  <button
+                    type="button"
+                    className="app-back-btn"
+                    onClick={() => setView('results')}
+                  >
+                    ← Back to matches
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="app-back-btn"
+                  onClick={handleRetakeQuiz}
+                >
+                  Retake quiz
+                </button>
+              </div>
+
+              <PathCombobox
+                paths={allPaths}
+                value={selectedPathId}
+                loading={pathsLoading}
+                error={pathsLoadError}
+                onChange={setSelectedPathId}
+              />
+            </div>
+
+            <PathTree pathId={selectedPathId} />
+          </div>
+        )}
       </main>
     </div>
   );
