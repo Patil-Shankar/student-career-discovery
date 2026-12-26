@@ -1128,6 +1128,28 @@
   color: var(--ink-muted);
 }
 
+.rf-sources-trigger {
+  appearance: none;
+  border: 1px solid rgba(31, 65, 114, 0.28);
+  background: rgba(237, 242, 249, 0.72);
+  color: #18345c;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--t-fast) var(--ease-editorial),
+    border-color var(--t-fast) var(--ease-editorial),
+    color var(--t-fast) var(--ease-editorial);
+}
+
+.rf-sources-trigger:hover {
+  background: #1f4172;
+  border-color: #1f4172;
+  color: #fbf9f5;
+}
+
 .rf-status {
   display: inline-flex;
   align-items: center;
@@ -1432,6 +1454,51 @@
   background: var(--surface-well);
   border-color: var(--border-strong);
   color: var(--ink-secondary);
+}
+
+/* Sources list inside Course Detail Drawer */
+.pt-source-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pt-source-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: var(--r-sm);
+  background: var(--surface-canvas);
+  border: 1px solid var(--border-subtle);
+  color: var(--brand-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-word;
+  transition: background var(--t-fast) var(--ease-editorial),
+    border-color var(--t-fast) var(--ease-editorial);
+}
+
+.pt-source-link:hover {
+  background: var(--brand-soft);
+  border-color: var(--brand-border);
+}
+
+.pt-source-text {
+  display: block;
+  padding: 7px 11px;
+  border-radius: var(--r-sm);
+  background: var(--surface-well);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.79rem;
+  font-weight: 550;
 }
 
 /* Empty / Error / Loading states */

@@ -12,6 +12,7 @@ import '@xyflow/react/dist/style.css';
 import { getPathGraph } from '../../lib/pathData.js';
 import { getExamScope } from '../data/examScope.js';
 import { findGlossaryEntries } from '../data/glossary.js';
+import { normalizeSourceLinks } from '../utils/pathFormatters.js';
 import { NodeIcon, pathTreeNodeTypes } from './PathTreeNodes.jsx';
 import './PathTree.css';
 
@@ -601,11 +602,17 @@ function buildRfElements({
         examCourseCount: listedCourses.length,
       };
     } else if (layer === 4) {
+      const matchedStudyPath =
+        node.node_type === 'course' &&
+        studyPath &&
+        (!node.study_path_id || node.study_path_id === studyPath.id)
+          ? studyPath
+          : null;
       detailPayload = {
         ...detailPayload,
         kind: 'course',
         kicker: node.category || 'Course',
-        studyPath,
+        studyPath: matchedStudyPath,
       };
     } else if (layer === 5) {
       const incomingQualEdge = (visibleIncoming.get(id) ?? [])[0]?.edge ?? null;
@@ -939,6 +946,7 @@ function DetailDrawer({ detail, onClose }) {
   const durationText =
     studyPath?.duration || node?.metadata?.duration || duration || null;
   const earningEstimate = studyPath?.earning_estimate || null;
+  const sourceLinks = normalizeSourceLinks(studyPath?.source_links);
   const displayDescription = formatDisplayDescription(node.description);
   const displayEdgeNote = formatDisplayInterpretation(edgeNote);
   const examScope = kind === 'exam' ? getExamScope(node.label) : null;
@@ -1140,6 +1148,31 @@ function DetailDrawer({ detail, onClose }) {
                       </span>
                     ))}
                   </div>
+                </section>
+              )}
+
+              {sourceLinks.length > 0 && (
+                <section className="pt-drawer-section">
+                  <span className="pt-drawer-section-label">Sources</span>
+                  <ul className="pt-source-list">
+                    {sourceLinks.map((src) => (
+                      <li key={src.label}>
+                        {src.href ? (
+                          <a
+                            className="pt-source-link"
+                            href={src.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <span>{src.label}</span>
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                        ) : (
+                          <span className="pt-source-text">{src.label}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
                 </section>
               )}
             </>
@@ -1486,8 +1519,8 @@ function PathTreeCanvas({ pathId }) {
           <span className="pt-eyebrow">{category}</span>
           <h2 className="pt-title">{title}</h2>
           <p className="pt-subtitle">
-            Tap any card to unlock the next step, or tap <strong>i</strong> to
-            inspect colleges, eligibility, and descriptions.
+            Tap any card to unlock the next step, or tap <strong>i</strong> for
+            colleges, eligibility, and sources.
           </p>
         </div>
 

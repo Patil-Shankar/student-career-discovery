@@ -251,6 +251,9 @@ export function PathwayNode({ data }) {
   const collegeCount = Array.isArray(studyPath?.example_colleges)
     ? studyPath.example_colleges.filter(Boolean).length
     : 0;
+  const sourceCount = Array.isArray(studyPath?.source_links)
+    ? studyPath.source_links.filter((s) => typeof s === 'string' && s.trim()).length
+    : 0;
   const mandatoryStatus = examConditions?.mandatory_status ?? null;
   const subjectCount = eligibility?.subjects?.length ?? 0;
 
@@ -334,7 +337,22 @@ export function PathwayNode({ data }) {
           )}
 
           <div className="rf-card-foot">
-            <span className="rf-foot-hint">Click info for full colleges &amp; eligibility</span>
+            {sourceCount > 0 && handleInspect ? (
+              <button
+                type="button"
+                className="rf-sources-trigger nodrag nopan"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleInspect();
+                }}
+              >
+                Sources ({sourceCount})
+              </button>
+            ) : (
+              <span className="rf-foot-hint">
+                Colleges, eligibility &amp; sources
+              </span>
+            )}
             <StatusChip
               expandable={expandable}
               expanded={expanded}

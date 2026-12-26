@@ -234,24 +234,39 @@
   padding: 1px 6px;
   border-radius: var(--r-pill);
   white-space: nowrap;
+  color: #2c3c49;
+  background: #eff3f6;
+  border: 1px solid #b8c7d3;
 }
 
 .pc-stream-pill.is-pcm {
   color: #18345c;
   background: #edf2f9;
-  border: 1px solid #98b2d4;
+  border-color: #98b2d4;
 }
 
 .pc-stream-pill.is-pcb {
   color: #1f5232;
   background: #ecf6ef;
-  border: 1px solid #9bd0ad;
+  border-color: #9bd0ad;
 }
 
-.pc-stream-pill.is-both {
+.pc-stream-pill.is-commerce {
+  color: #8c4f06;
+  background: #fdf5e6;
+  border-color: #e8c684;
+}
+
+.pc-stream-pill.is-arts {
+  color: #6e213b;
+  background: #fbf0f3;
+  border-color: #e2afc0;
+}
+
+.pc-stream-pill.is-multi {
   color: #0c524a;
   background: #eaf5f3;
-  border: 1px solid #96c8c0;
+  border-color: #96c8c0;
 }
 
 .pc-check {

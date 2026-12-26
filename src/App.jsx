@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
-import { getAllPaths, matchPaths } from '../lib/pathData.js';
-import { RESULTS_STREAM_FILTERS } from './data/quizTags.js';
+import {
+  getAllPaths,
+  getAvailableStreams,
+  matchPaths,
+} from '../lib/pathData.js';
 import InterestQuiz from './components/InterestQuiz.jsx';
 import MatchResults from './components/MatchResults.jsx';
 import PathCombobox from './components/PathCombobox.jsx';
@@ -37,9 +40,12 @@ export default function App() {
   // 'quiz' | 'results' | 'tree'
   const [view, setView] = useState('quiz');
 
-  // Interest-first quiz state (no stream gate beforehand)
+  // Streams fetched dynamically from Supabase (no hardcoded stream list)
+  const [availableStreams, setAvailableStreams] = useState([]);
+
+  // Interest-first quiz state
   const [interestTags, setInterestTags] = useState([]);
-  const [streamFilter, setStreamFilter] = useState('both');
+  const [streamFilter, setStreamFilter] = useState('ALL');
   const [matches, setMatches] = useState([]);
   const [matching, setMatching] = useState(false);
   const [matchError, setMatchError] = useState(null);
@@ -49,6 +55,21 @@ export default function App() {
   const [allPaths, setAllPaths] = useState([]);
   const [pathsLoading, setPathsLoading] = useState(false);
   const [pathsLoadError, setPathsLoadError] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    getAvailableStreams()
+      .then((streams) => {
+        if (cancelled) return;
+        setAvailableStreams(streams);
+      })
+      .catch(() => {
+        // Fallback happens lazily inside runMatchQuery if needed
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (view !== 'tree' || allPaths.length > 0) return;
@@ -75,15 +96,24 @@ export default function App() {
   }, [view, allPaths.length]);
 
   async function runMatchQuery(filterId, tags, navigateToResults = false) {
-    const filterObj =
-      RESULTS_STREAM_FILTERS.find((f) => f.id === filterId) ??
-      RESULTS_STREAM_FILTERS[0];
-
     setMatching(true);
     setMatchError(null);
 
     try {
-      const result = await matchPaths(filterObj.streamTags, tags);
+      let streamsToQuery;
+      if (filterId === 'ALL') {
+        if (availableStreams.length > 0) {
+          streamsToQuery = availableStreams;
+        } else {
+          const fetchedStreams = await getAvailableStreams();
+          setAvailableStreams(fetchedStreams);
+          streamsToQuery = fetchedStreams;
+        }
+      } else {
+        streamsToQuery = [filterId];
+      }
+
+      const result = await matchPaths(streamsToQuery, tags);
       setMatches(Array.isArray(result) ? result : []);
       if (navigateToResults) {
         setView('results');
@@ -101,14 +131,13 @@ export default function App() {
 
   function handleQuizSubmit(tags) {
     setInterestTags(tags);
-    setStreamFilter('both');
-    runMatchQuery('both', tags, true);
+    setStreamFilter('ALL');
+    runMatchQuery('ALL', tags, true);
   }
 
   function handleStreamFilterChange(nextFilterId) {
     if (nextFilterId === streamFilter || matching) return;
     setStreamFilter(nextFilterId);
-    // Re-query matchPaths so the top 5 are freshly ranked for that stream (fixes .slice(0, 5) bug)
     runMatchQuery(nextFilterId, interestTags, false);
   }
 
@@ -125,7 +154,7 @@ export default function App() {
 
   function handleRetakeQuiz() {
     setInterestTags([]);
-    setStreamFilter('both');
+    setStreamFilter('ALL');
     setMatches([]);
     setMatchError(null);
     setView('quiz');
@@ -210,6 +239,7 @@ export default function App() {
           <MatchResults
             matches={matches}
             interestTags={interestTags}
+            availableStreams={availableStreams}
             streamFilter={streamFilter}
             loading={matching}
             error={matchError}

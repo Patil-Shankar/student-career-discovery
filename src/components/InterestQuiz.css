@@ -51,6 +51,13 @@
   --tone-border: #e2afc0;
   --tone-text: #6e213b;
 }
+.iq-tone-pine {
+  --tone: #0e4d45;
+  --tone-rgb: 14, 77, 69;
+  --tone-soft: #e8f3f0;
+  --tone-border: #9cc6be;
+  --tone-text: #0a3b35;
+}
 
 .iq-enter {
   animation: iq-rise 360ms var(--ease-editorial) both;

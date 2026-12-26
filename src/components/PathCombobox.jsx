@@ -1,16 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { formatStreamPill } from '../utils/pathFormatters.js';
 import './PathCombobox.css';
-
-function getStreamPill(streamTags) {
-  const tags = Array.isArray(streamTags) ? streamTags : [];
-  const hasPCM = tags.includes('PCM');
-  const hasPCB = tags.includes('PCB');
-
-  if (hasPCM && hasPCB) return { label: 'PCM & PCB', variant: 'both' };
-  if (hasPCM) return { label: 'PCM', variant: 'pcm' };
-  if (hasPCB) return { label: 'PCB', variant: 'pcb' };
-  return null;
-}
 
 export default function PathCombobox({
   paths = [],
@@ -223,7 +213,7 @@ export default function PathCombobox({
                   : undefined
               }
               className="pc-search-input"
-              placeholder="Search by path name, field, or PCM/PCB..."
+              placeholder="Search by path name, field, or stream..."
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -270,7 +260,7 @@ export default function PathCombobox({
               filteredPaths.map((path, idx) => {
                 const isSelected = path.id === value;
                 const isHighlighted = idx === activeIndex;
-                const pill = getStreamPill(path.stream_tags);
+                const pill = formatStreamPill(path.stream_tags);
 
                 return (
                   <li
