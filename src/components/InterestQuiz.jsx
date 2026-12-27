@@ -49,10 +49,8 @@ export default function InterestQuiz({
         <p className="iq-subtitle">
           Pick the topics that sound genuinely interesting —{' '}
           <strong>3–6 gives the most useful results</strong>. We&apos;ll show
-          the best-fitting science paths first and tell you which stream
-          (PCM/PCB)
-          <StreamInfoTooltip label="About PCM and PCB labels" /> each one
-          requires.
+          the best-fitting study paths first and tell you which stream
+          <StreamInfoTooltip label="About stream labels" /> each one requires.
         </p>
 
         {onBrowseAll && (

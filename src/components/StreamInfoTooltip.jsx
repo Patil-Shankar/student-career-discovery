@@ -2,11 +2,11 @@ import { useEffect, useId, useRef, useState } from 'react';
 import './StreamInfoTooltip.css';
 
 export const STREAM_TERMINOLOGY_DISCLAIMER =
-  'PCM and PCB here are simplified labels for Physics-Chemistry-Maths and Physics-Chemistry-Biology combinations. Exact subject groupings and names (e.g., PCMB, PCMC) vary by school board and state — confirm the exact combination your school offers.';
+  'Stream labels shown here are simplified groupings (such as PCM for Physics-Chemistry-Maths or PCB for Physics-Chemistry-Biology). Exact subject combinations and names vary by school board and state — confirm the exact options your school offers.';
 
 export default function StreamInfoTooltip({
   text = STREAM_TERMINOLOGY_DISCLAIMER,
-  label = 'About PCM and PCB labels',
+  label = 'About stream labels',
   compact = false,
   align = 'center',
 }) {

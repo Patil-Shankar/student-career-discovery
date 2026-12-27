@@ -16,9 +16,8 @@ import { normalizeSourceLinks } from '../utils/pathFormatters.js';
 import { NodeIcon, pathTreeNodeTypes } from './PathTreeNodes.jsx';
 import './PathTree.css';
 
-// Streams shown in this MVP (PCM & PCB science combinations only).
-// Expand this list to include additional streams later (e.g. 'OTHER').
-export const INCLUDED_STREAMS = ['PCM', 'PCMC', 'PCMB', 'PCB'];
+// Legacy placeholder stream node superseded by real `stream:commerce` and `stream:arts` nodes.
+const EXCLUDED_STREAM_NODE_IDS = new Set(['stream:other']);
 
 const NEXT_STEP_REL_TYPES = new Set([
   'further_study',
@@ -171,7 +170,6 @@ function buildGraphIndex(nodes, edges) {
 function getChildrenForNode(node, index, class10Node, primaryCourse) {
   if (!node) return [];
   const { getOutgoing } = index;
-  const includedSet = new Set(INCLUDED_STREAMS.map((c) => c.toUpperCase()));
 
   if (node.id === class10Node.id) {
     const decisions = getOutgoing(node.id, 'progression').filter(
@@ -182,20 +180,12 @@ function getChildrenForNode(node, index, class10Node, primaryCourse) {
       .flatMap(({ node: decisionNode }) =>
         getOutgoing(decisionNode.id, 'alternative_route')
       )
-      .filter(({ node: target }) => {
-        if (target.node_type !== 'stream') return false;
-        const code = target.metadata?.stream_code?.toUpperCase();
-        return code && includedSet.has(code);
-      })
-      .sort((a, b) => {
-        const orderA = INCLUDED_STREAMS.indexOf(
-          a.node.metadata?.stream_code?.toUpperCase()
-        );
-        const orderB = INCLUDED_STREAMS.indexOf(
-          b.node.metadata?.stream_code?.toUpperCase()
-        );
-        return orderA - orderB;
-      })
+      .filter(
+        ({ node: target }) =>
+          target.node_type === 'stream' &&
+          !EXCLUDED_STREAM_NODE_IDS.has(target.id)
+      )
+      .sort((a, b) => a.node.label.localeCompare(b.node.label))
       .map(({ node: streamNode, edge }) => ({
         edgeId: `virtual:${node.id}->${streamNode.id}`,
         sourceId: node.id,
@@ -560,7 +550,7 @@ function buildRfElements({
     if (layer === 0) {
       detailPayload = { ...detailPayload, kind: 'milestone', kicker: 'Starting point' };
     } else if (layer === 1) {
-      detailPayload = { ...detailPayload, kind: 'stream', kicker: 'Science stream' };
+      detailPayload = { ...detailPayload, kind: 'stream', kicker: 'Stream' };
     } else if (layer === 2) {
       const eligEdge =
         index
@@ -676,15 +666,6 @@ function buildRfElements({
     for (const layer of sortedLayerKeys) {
       const layerNodes = layers.get(layer);
       layerNodes.sort((a, b) => {
-        if (layer === 1) {
-          const orderA = INCLUDED_STREAMS.indexOf(
-            a.metadata?.stream_code?.toUpperCase()
-          );
-          const orderB = INCLUDED_STREAMS.indexOf(
-            b.metadata?.stream_code?.toUpperCase()
-          );
-          if (orderA !== orderB) return orderA - orderB;
-        }
         if (layer === 6) {
           return (
             (nextOrderByNodeId.get(a.id) ?? 999) -
@@ -721,15 +702,6 @@ function buildRfElements({
     for (const layer of sortedLayerKeys) {
       const layerNodes = layers.get(layer);
       layerNodes.sort((a, b) => {
-        if (layer === 1) {
-          const orderA = INCLUDED_STREAMS.indexOf(
-            a.metadata?.stream_code?.toUpperCase()
-          );
-          const orderB = INCLUDED_STREAMS.indexOf(
-            b.metadata?.stream_code?.toUpperCase()
-          );
-          if (orderA !== orderB) return orderA - orderB;
-        }
         if (layer === 6) {
           return (
             (nextOrderByNodeId.get(a.id) ?? 999) -
@@ -1503,7 +1475,7 @@ function PathTreeCanvas({ pathId }) {
 
   const title = graph.path?.name || graphMeta.primaryCourse.label;
   const category =
-    graph.path?.category || graphMeta.primaryCourse.category || 'Science Pathway';
+    graph.path?.category || graphMeta.primaryCourse.category || 'Study Pathway';
   const hasExpanded = revealedParents.size > 0;
   const inspectedDetail = inspectedNodeId
     ? elements.detailById.get(inspectedNodeId) ?? null
