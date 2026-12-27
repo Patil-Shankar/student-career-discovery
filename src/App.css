@@ -40,18 +40,49 @@
   gap: var(--space-3);
 }
 
-/* Brand block */
+/* Brand block (static non-interactive identity after leaving landing) */
 .app-brand {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  padding: 0;
-  text-align: left;
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
   min-width: 0;
-  cursor: pointer;
+}
+
+/* Soft reveal of the quiz underneath the branch-zoom landing exit */
+.app-visible {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.app-reveal-from-landing {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  opacity: 0;
+  transform: translateY(-22px) scale(0.94);
+  animation: app-quiz-settle 560ms cubic-bezier(0.16, 1, 0.3, 1) 840ms forwards;
+}
+
+@keyframes app-quiz-settle {
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@media (min-width: 768px) {
+  .app-reveal-from-landing {
+    transform: translateX(-28px) scale(0.93);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-reveal-from-landing {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }
 
 .app-logo-mark {

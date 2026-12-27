@@ -1,16 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   getAllPaths,
   getAvailableStreams,
   matchPaths,
 } from '../lib/pathData.js';
 import InterestQuiz from './components/InterestQuiz.jsx';
+import LandingScreen from './components/LandingScreen.jsx';
 import MatchResults from './components/MatchResults.jsx';
 import PathCombobox from './components/PathCombobox.jsx';
 import PathTree from './components/PathTree.jsx';
 import './App.css';
 
 const DEFAULT_PATH_ID = 'engineering-btech';
+const LANDING_EXIT_MS = 1400;
 
 function CompassMark() {
   return (
@@ -37,8 +39,10 @@ function CompassMark() {
 }
 
 export default function App() {
-  // 'quiz' | 'results' | 'tree'
-  const [view, setView] = useState('quiz');
+  // 'landing' | 'quiz' | 'results' | 'tree'
+  const [view, setView] = useState('landing');
+  const [landingExiting, setLandingExiting] = useState(false);
+  const exitTimerRef = useRef(null);
 
   // Streams fetched dynamically from Supabase (no hardcoded stream list)
   const [availableStreams, setAvailableStreams] = useState([]);
@@ -55,6 +59,12 @@ export default function App() {
   const [allPaths, setAllPaths] = useState([]);
   const [pathsLoading, setPathsLoading] = useState(false);
   const [pathsLoadError, setPathsLoadError] = useState(null);
+
+  useEffect(() => {
+    return () => {
+      if (exitTimerRef.current) clearTimeout(exitTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -161,21 +171,51 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function handleGetStarted() {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      setView('quiz');
+      return;
+    }
+
+    if (landingExiting) return;
+    setLandingExiting(true);
+    exitTimerRef.current = setTimeout(() => {
+      setView('quiz');
+      setLandingExiting(false);
+      exitTimerRef.current = null;
+    }, LANDING_EXIT_MS);
+  }
+
   function handleBrowseAll() {
+    if (exitTimerRef.current) {
+      clearTimeout(exitTimerRef.current);
+      exitTimerRef.current = null;
+    }
+    setLandingExiting(false);
     setView('tree');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   return (
     <div className="app-shell">
+      {(view === 'landing' || landingExiting) && (
+        <LandingScreen
+          exiting={landingExiting}
+          onGetStarted={handleGetStarted}
+          onBrowseAll={handleBrowseAll}
+        />
+      )}
+
+      {(view !== 'landing' || landingExiting) && (
+      <div className={landingExiting ? 'app-reveal-from-landing' : 'app-visible'}>
       <header className="app-header">
         <div className="app-header-inner">
-          <button
-            type="button"
-            className="app-brand"
-            onClick={() => setView('quiz')}
-            aria-label="Go to Student Career Discovery quiz home"
-          >
+          {/* Non-interactive after leaving the one-time landing screen */}
+          <div className="app-brand">
             <span className="app-logo-mark" aria-hidden="true">
               <CompassMark />
             </span>
@@ -185,16 +225,18 @@ export default function App() {
                 Your compass after Class 10
               </span>
             </span>
-          </button>
+          </div>
 
           <nav className="app-nav" aria-label="Primary">
             <button
               type="button"
-              className={`app-nav-pill ${view === 'quiz' ? 'is-active' : ''}`}
-              aria-current={view === 'quiz' ? 'page' : undefined}
+              className={`app-nav-pill ${(view === 'quiz' || landingExiting) ? 'is-active' : ''}`}
+              aria-current={(view === 'quiz' || landingExiting) ? 'page' : undefined}
               onClick={() => setView('quiz')}
             >
-              {view === 'quiz' && <span className="app-nav-dot" aria-hidden="true" />}
+              {(view === 'quiz' || landingExiting) && (
+                <span className="app-nav-dot" aria-hidden="true" />
+              )}
               Interest Quiz
             </button>
 
@@ -224,7 +266,7 @@ export default function App() {
       </header>
 
       <main className="app-main">
-        {view === 'quiz' && (
+        {(view === 'quiz' || landingExiting) && (
           <InterestQuiz
             key={interestTags.length === 0 ? 'fresh' : 'edit'}
             initialInterests={interestTags}
@@ -285,6 +327,8 @@ export default function App() {
           </div>
         )}
       </main>
+      </div>
+      )}
     </div>
   );
 }

@@ -1,0 +1,638 @@
+/* LandingScreen — "The Path Draws Itself" Editorial Entrance + POV Curve Flythrough */
+
+.ls-screen {
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5) var(--space-4);
+  background:
+    radial-gradient(ellipse 900px 440px at 14% -8%, rgba(14, 77, 69, 0.055), transparent 65%),
+    radial-gradient(ellipse 760px 360px at 92% -4%, rgba(184, 107, 10, 0.045), transparent 60%),
+    var(--surface-canvas);
+  overflow: hidden;
+}
+
+/* During POV flythrough, float over the ready quiz underneath (1400ms total) */
+.ls-screen.is-exiting {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  background: var(--surface-canvas);
+  animation: ls-backdrop-fade 1400ms linear forwards;
+}
+
+@keyframes ls-backdrop-fade {
+  0% {
+    opacity: 1;
+  }
+  76% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.ls-inner {
+  width: 100%;
+  max-width: 1280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Art column with subtle PathTree-matching dot grid */
+.ls-art-col {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.ls-art-well {
+  width: 100%;
+  max-width: 720px;
+  border-radius: var(--r-xl);
+  padding: 12px 8px;
+  background-image: radial-gradient(#d8d0c2 1.15px, transparent 1.15px);
+  background-size: 22px 22px;
+  background-position: center;
+}
+
+.ls-screen.is-exiting .ls-art-well {
+  background-image: none;
+}
+
+/* Camera rig driven along real Bezier waypoints via Web Animations API */
+.ls-camera {
+  width: 100%;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.ls-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.ls-svg-desktop {
+  display: none;
+}
+
+.ls-svg-mobile {
+  display: block;
+  max-width: 390px;
+  margin: 0 auto;
+}
+
+/* Typography column */
+.ls-copy-col {
+  width: 100%;
+  max-width: 470px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ls-screen.is-exiting .ls-copy-col {
+  animation: ls-copy-peel 240ms var(--ease-editorial) forwards;
+}
+
+@keyframes ls-copy-peel {
+  to {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.ls-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 6vw, 3.45rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--ink-primary);
+}
+
+.ls-cta-group {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.ls-btn-primary {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 280px;
+  padding: 14px 28px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--brand-primary);
+  background: var(--brand-primary);
+  color: #fbf9f5;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 10px 26px -10px rgba(14, 77, 69, 0.5);
+  transition: background var(--t-fast) var(--ease-editorial),
+    transform var(--t-fast) var(--ease-editorial),
+    box-shadow var(--t-fast) var(--ease-editorial);
+}
+
+.ls-btn-primary:hover:not(:disabled) {
+  background: var(--brand-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -10px rgba(14, 77, 69, 0.58);
+}
+
+.ls-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.ls-btn-primary:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 3px;
+}
+
+.ls-arrow {
+  transition: transform var(--t-fast) var(--ease-editorial);
+}
+
+.ls-btn-primary:hover .ls-arrow {
+  transform: translateX(3px);
+}
+
+.ls-link-browse {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  border-radius: var(--r-pill);
+  transition: color var(--t-fast) var(--ease-editorial);
+}
+
+.ls-link-browse:hover:not(:disabled) {
+  color: var(--brand-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ls-link-browse:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Text staggered reveal (runs parallel with SVG draw) */
+.ls-reveal {
+  animation: ls-rise 440ms var(--ease-editorial) both;
+}
+
+.ls-r1 { animation-delay: 60ms; }
+.ls-r2 { animation-delay: 140ms; }
+
+@keyframes ls-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ——— Phase 1: SVG Path Draws Itself (0ms -> ~1650ms, original speed) ——— */
+.ls-path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ls-draw 620ms var(--ease-editorial) forwards;
+}
+
+.ls-trunk {
+  stroke-width: 4;
+  animation-duration: 540ms;
+  animation-delay: 180ms;
+}
+
+.ls-branch {
+  stroke-width: 3.2;
+}
+
+.ls-branch-1 {
+  stroke-width: 4.5;
+  animation-delay: 560ms;
+}
+
+.ls-branch-2 { animation-delay: 650ms; }
+.ls-branch-3 { animation-delay: 740ms; }
+.ls-branch-4 { animation-delay: 830ms; }
+
+@keyframes ls-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Luminous runner pulse — hidden at rest, races ahead of camera on click */
+.ls-fly-guide {
+  opacity: 0;
+  stroke-dasharray: 0.2 1.2;
+  stroke-dashoffset: 0.2;
+}
+
+.ls-anchor {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: ls-pop 240ms var(--ease-editorial) 0ms forwards;
+}
+
+.ls-anchor-label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--ink-primary);
+  letter-spacing: 0.02em;
+}
+
+.ls-stage-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--ink-muted);
+  letter-spacing: 0.03em;
+}
+
+.ls-hero-end-label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--brand-primary);
+}
+
+.ls-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: ls-pop 340ms var(--ease-editorial) forwards;
+}
+
+.ls-junction { animation-delay: 520ms; }
+.ls-dot-1 { animation-delay: 1120ms; }
+.ls-dot-2 { animation-delay: 1210ms; }
+.ls-dot-3 { animation-delay: 1300ms; }
+.ls-dot-4 { animation-delay: 1390ms; }
+
+.ls-stage-marks {
+  opacity: 0;
+  animation: ls-fade-in 360ms var(--ease-editorial) 1040ms forwards;
+}
+
+@keyframes ls-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ls-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Gentle breathing ring on hero endpoint */
+.ls-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: ls-ring-pulse 2.8s ease-out 1350ms infinite;
+}
+
+@keyframes ls-ring-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* ——— Phase 2: POV Flythrough Layer States (1400ms) ——— */
+.ls-svg.is-exiting .ls-path {
+  stroke-dashoffset: 0;
+  animation: none;
+}
+
+.ls-svg.is-exiting .ls-anchor,
+.ls-svg.is-exiting .ls-dot,
+.ls-svg.is-exiting .ls-stage-marks {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* Supporting branches & labels peel off with depth falloff */
+.ls-svg.is-exiting .ls-support-group {
+  animation: ls-depth-fade 420ms ease-out 80ms forwards;
+}
+
+.ls-svg.is-exiting .ls-stage-marks,
+.ls-svg.is-exiting .ls-hero-end-label {
+  animation: ls-depth-fade 360ms ease-out 680ms forwards;
+}
+
+.ls-svg.is-exiting .ls-portal-dot {
+  animation: ls-depth-fade 220ms ease-out 1040ms forwards;
+}
+
+.ls-svg.is-exiting .ls-pulse-ring {
+  animation: none;
+  opacity: 0;
+}
+
+/* Endpoint ring subtly opens as the viewer dives straight through */
+.ls-svg.is-exiting .ls-portal-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ls-portal-open 540ms cubic-bezier(0.65, 0, 0.85, 0.25) 860ms forwards;
+}
+
+@keyframes ls-portal-open {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Luminous energy pulse gliding slightly ahead of the camera along the hero curve */
+.ls-svg.is-exiting .ls-fly-guide {
+  animation: ls-energy-run 1140ms cubic-bezier(0.42, 0, 0.72, 0.12) 0ms forwards;
+}
+
+@keyframes ls-energy-run {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 0.2;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  86% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1.0;
+  }
+}
+
+@keyframes ls-depth-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ——— Refined directional speed streaks (pure CSS, screen-space) ——— */
+.ls-streaks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+  opacity: 0;
+  animation: ls-streaks-envelope 1400ms linear forwards;
+}
+
+@keyframes ls-streaks-envelope {
+  0% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 0;
+  }
+  68% {
+    opacity: 0.65;
+  }
+  86% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Mobile default: vertical downward streaks aligned to +90deg exit tangent */
+.ls-streak {
+  position: absolute;
+  top: -36vh;
+  width: 2px;
+  height: 34vh;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(14, 77, 69, 0.16) 45%,
+    rgba(43, 163, 147, 0.24) 75%,
+    transparent 100%
+  );
+  animation: ls-streak-y 420ms cubic-bezier(0.55, 0, 0.85, 0.35) infinite;
+}
+
+.ls-s1 { left: 10%; height: 28vh; animation-delay: 480ms; }
+.ls-s2 { left: 22%; height: 38vh; animation-delay: 540ms; width: 1.5px; }
+.ls-s3 { left: 34%; height: 24vh; animation-delay: 610ms; }
+.ls-s4 { left: 46%; height: 42vh; animation-delay: 520ms; width: 2.5px; }
+.ls-s5 { left: 60%; height: 30vh; animation-delay: 640ms; }
+.ls-s6 { left: 72%; height: 36vh; animation-delay: 570ms; width: 1.5px; }
+.ls-s7 { left: 83%; height: 26vh; animation-delay: 660ms; }
+.ls-s8 { left: 92%; height: 34vh; animation-delay: 590ms; }
+
+@keyframes ls-streak-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(155vh);
+  }
+}
+
+@keyframes ls-streak-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-155vw);
+  }
+}
+
+/* Desktop side-by-side layout (60% art centerpiece / 40% copy) */
+@media (min-width: 768px) {
+  .ls-screen {
+    padding: var(--space-6) var(--space-6);
+  }
+
+  .ls-inner {
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  .ls-art-col {
+    flex: 1 1 60%;
+  }
+
+  .ls-art-well {
+    padding: 12px 8px;
+    max-width: 720px;
+  }
+
+  .ls-svg-desktop {
+    display: block;
+    max-height: min(60vh, 520px);
+    width: 100%;
+    height: auto;
+  }
+
+  .ls-svg-desktop .ls-trunk {
+    stroke-width: 4.5;
+  }
+
+  .ls-svg-desktop .ls-branch {
+    stroke-width: 3.6;
+  }
+
+  .ls-svg-desktop .ls-branch-1 {
+    stroke-width: 5;
+  }
+
+  .ls-copy-col {
+    flex: 1 1 40%;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .ls-screen.is-exiting .ls-copy-col {
+    animation-name: ls-copy-peel-left;
+  }
+
+  @keyframes ls-copy-peel-left {
+    to {
+      opacity: 0;
+      transform: translateX(-24px);
+    }
+  }
+
+  .ls-cta-group {
+    align-items: flex-start;
+    width: auto;
+  }
+
+  .ls-btn-primary {
+    width: auto;
+    min-width: 210px;
+  }
+
+  .ls-link-browse {
+    padding-left: 14px;
+  }
+
+  .ls-svg-mobile {
+    display: none;
+  }
+
+  /* Desktop streaks flow left (past camera traveling right along +X exit tangent) */
+  .ls-streak {
+    top: auto;
+    right: -34vw;
+    width: 30vw;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(43, 163, 147, 0.24) 28%,
+      rgba(14, 77, 69, 0.16) 62%,
+      transparent 100%
+    );
+    animation-name: ls-streak-x;
+  }
+
+  .ls-s1 { left: auto; top: 10%; width: 28vw; height: 2px; }
+  .ls-s2 { left: auto; top: 21%; width: 38vw; height: 1.5px; }
+  .ls-s3 { left: auto; top: 33%; width: 24vw; height: 2px; }
+  .ls-s4 { left: auto; top: 45%; width: 42vw; height: 2.5px; }
+  .ls-s5 { left: auto; top: 58%; width: 30vw; height: 1.8px; }
+  .ls-s6 { left: auto; top: 70%; width: 36vw; height: 1.5px; }
+  .ls-s7 { left: auto; top: 81%; width: 26vw; height: 2px; }
+  .ls-s8 { left: auto; top: 91%; width: 34vw; height: 1.5px; }
+}
+
+/* Reduced motion: show complete SVG immediately, skip all animations */
+@media (prefers-reduced-motion: reduce) {
+  .ls-path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .ls-fly-guide,
+  .ls-streaks {
+    display: none;
+  }
+
+  .ls-anchor,
+  .ls-dot,
+  .ls-stage-marks,
+  .ls-reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .ls-pulse-ring {
+    animation: none;
+    opacity: 0;
+  }
+
+  .ls-btn-primary,
+  .ls-arrow {
+    transition: none;
+  }
+}
