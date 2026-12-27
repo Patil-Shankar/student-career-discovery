@@ -33,7 +33,11 @@ export default function MatchResults({
   onRetakeQuiz,
 }) {
   const [expandedSourcesId, setExpandedSourcesId] = useState(null);
-  const interestSet = new Set(interestTags);
+  const interestSet = new Set(
+    interestTags
+      .map((t) => (typeof t === 'string' ? t.trim().toLowerCase() : ''))
+      .filter(Boolean)
+  );
 
   // Genuine matches require matchRatio >= 50% AND >= 2 overlapping tags.
   // Disclaimer fires only when zero paths meet that bar.
@@ -166,11 +170,21 @@ export default function MatchResults({
             const matchCount = path.matchedTagCount ?? 0;
             const isGenuineMatch = checkStrongMatch(path);
             const isTop = index === 0 && isGenuineMatch;
-            const pathInterests = Array.isArray(path.interest_tags)
-              ? path.interest_tags
-              : [];
-            const matchedTags = pathInterests.filter((t) => interestSet.has(t));
-            const otherTags = pathInterests.filter((t) => !interestSet.has(t));
+            const seenPathTagKeys = new Set();
+            const pathInterests = (
+              Array.isArray(path.interest_tags) ? path.interest_tags : []
+            ).filter((t) => {
+              const key = typeof t === 'string' ? t.trim().toLowerCase() : '';
+              if (!key || seenPathTagKeys.has(key)) return false;
+              seenPathTagKeys.add(key);
+              return true;
+            });
+            const matchedTags = pathInterests.filter((t) =>
+              interestSet.has(t.trim().toLowerCase())
+            );
+            const otherTags = pathInterests.filter(
+              (t) => !interestSet.has(t.trim().toLowerCase())
+            );
             const streamBadge = formatStreamRequirement(path.stream_tags);
             const sources = normalizeSourceLinks(path.source_links);
             const singleLinkedSource =
